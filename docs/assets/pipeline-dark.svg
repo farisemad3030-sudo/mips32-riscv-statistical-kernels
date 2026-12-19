@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 280" width="100%" role="img" aria-label="End-to-End Experimental Workflow and Verification Pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 322" width="100%" role="img" aria-label="End-to-End Experimental Workflow and Verification Pipeline">
   <defs>
     <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
       <path d="M0,0 L0,6 L7,3 z" fill="#38BDF8"/>
@@ -15,7 +15,7 @@
     @keyframes wf-dark { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .flow { animation: none !important; } }
   </style>
-  <rect width="1120" height="280" rx="12" fill="#070B14" stroke="#1E293B"/>
+  <rect width="1120" height="322" rx="12" fill="#070B14" stroke="#1E293B"/>
   <text x="24" y="30" class="tag" fill="#38BDF8">EXPERIMENTAL PIPELINE — METHODOLOGY, REGRESSIONS &amp; EDGE CASES</text>
 
   <!-- Stage 1 -->
@@ -61,12 +61,12 @@
   <text x="960" y="114" class="b">L1D: -50.0% miss</text>
   <text x="960" y="130" class="b">RV+FMA: 3.12x</text>
 
-  <!-- Detected Edge Cases & Regressions -->
-  <path d="M 815 150 L 815 182 L 88 182" fill="none" stroke="#F87171" stroke-width="1.6" class="flow"/>
-  <rect x="24" y="182" width="1072" height="76" rx="8" fill="#0D1424" stroke="#F87171" stroke-dasharray="4 3"/>
-  <text x="40" y="206" class="tag" fill="#F87171">DETECTED HARDWARE &amp; NUMERICAL FAILURES:</text>
-  <text x="40" y="226" class="b">• Small-N Unroll Regression: V4 4x (88 insts) trails V3/V5 (86 insts) at N=5</text>
-  <text x="40" y="244" class="b">• Catastrophic Cancellation: V2–V4 single-pass float hit 564.94% error at M=10⁵ &amp; 100% collapse (0.0) at M≥2.5e5</text>
-  <text x="640" y="226" class="b">• Pipeline Bottleneck: V6 Welford triggers 964 FP RAW stalls (2,099 cyc, 0.93x vs V0)</text>
-  <text x="640" y="244" class="b">• MARS Built-in Bug: GUI InstructionStatistics misclassifies COP1 FP ops (fixed in MarsProfiler)</text>
+  <!-- Detected Edge Cases & Regressions (single clean column to prevent overlap) -->
+  <line x1="815" y1="150" x2="815" y2="182" stroke="#F87171" stroke-width="1.6" class="flow"/>
+  <rect x="24" y="182" width="1072" height="118" rx="8" fill="#0D1424" stroke="#F87171" stroke-dasharray="4 3"/>
+  <text x="42" y="206" class="tag" fill="#F87171">DETECTED HARDWARE &amp; NUMERICAL FAILURES:</text>
+  <text x="42" y="228" class="b">• Small-N Unroll Regression: V4 4x (88 insts) trails V3/V5 (86 insts) at N=5 due to 4-element prologue/remainder.</text>
+  <text x="42" y="248" class="b">• Catastrophic Cancellation: V2–V4 single-pass float hit 564.94% error at M=10⁵ &amp; 100% collapse (0.0) at M≥2.5e5.</text>
+  <text x="42" y="268" class="b">• Pipeline Bottleneck: V6 Welford executes 51 div.s (50 in loop) → 964 FP RAW stalls (2,099 cyc, 0.93x vs V0).</text>
+  <text x="42" y="288" class="b">• MARS Built-in Bug: GUI InstructionStatistics misclassifies COP1 FP ops &amp; 5-bit funct (fixed in MarsProfiler.java).</text>
 </svg>
