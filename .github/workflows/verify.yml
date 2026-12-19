@@ -1,0 +1,57 @@
+name: Verify Repository Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run offline dataset, formula & privacy verification
+        run: python3 scripts/verify_repo.py
+
+      - name: Verify figure and README asset regeneration
+        run: |
+          python3 scripts/generate_figures.py
+          python3 scripts/generate_readme_assets.py
+
+      - name: Verify Python syntax across all scripts
+        run: python3 -m py_compile scripts/*.py
+
+      - name: Verify Java profiler structure
+        run: |
+          test -f scripts/MarsProfiler.java
+          test -f scripts/RarsProfiler.java
+          grep -q "class MarsProfiler" scripts/MarsProfiler.java
+          grep -q "class RarsProfiler" scripts/RarsProfiler.java
+
+      - name: Setup Node.js and build website
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install & Typecheck Website
+        working-directory: website
+        run: |
+          npm ci
+          npm run build

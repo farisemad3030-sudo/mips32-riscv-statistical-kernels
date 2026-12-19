@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 280" width="100%" role="img" aria-label="End-to-End Experimental Workflow and Verification Pipeline">
+  <defs>
+    <marker id="arr-light" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-err-light" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <style>
+    .h { font: 700 13px 'Space Grotesk', sans-serif; fill: #0F172A; }
+    .b { font: 500 11px 'JetBrains Mono', monospace; fill: #475569; }
+    .tag { font: 700 10px 'JetBrains Mono', monospace; }
+    .flow { stroke-dasharray: 5 5; animation: wf-light 2.2s linear infinite; }
+    @keyframes wf-light { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none !important; } }
+  </style>
+  <rect width="1120" height="280" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="24" y="30" class="tag" fill="#0284C7">EXPERIMENTAL PIPELINE — METHODOLOGY, REGRESSIONS &amp; EDGE CASES</text>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="54" width="185" height="96" rx="8" fill="#FFFFFF" stroke="#0284C7"/>
+  <text x="38" y="78" class="h">1. Kernels &amp; Inputs</text>
+  <text x="38" y="98" class="b">7 MIPS32 (V0–V6)</text>
+  <text x="38" y="114" class="b">5 RISC-V (RV32FD)</text>
+  <text x="38" y="130" class="b">N=5..2048, M=0..1e6</text>
+
+  <line x1="209" y1="102" x2="245" y2="102" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-light)" class="flow"/>
+
+  <!-- Stage 2 -->
+  <rect x="252" y="54" width="195" height="96" rx="8" fill="#FFFFFF" stroke="#0284C7"/>
+  <text x="266" y="78" class="h">2. Dual Execution</text>
+  <text x="266" y="98" class="b">MARS 4.5 + SPIM 8.0</text>
+  <text x="266" y="114" class="b">RARS 1.6 (RV32FD)</text>
+  <text x="266" y="130" class="b">497 simulator runs</text>
+
+  <line x1="447" y1="102" x2="483" y2="102" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-light)" class="flow"/>
+
+  <!-- Stage 3 -->
+  <rect x="490" y="54" width="195" height="96" rx="8" fill="#FFFFFF" stroke="#0D9488"/>
+  <text x="504" y="78" class="h">3. Trace Observers</text>
+  <text x="504" y="98" class="b">kernel_start..end</text>
+  <text x="504" y="114" class="b">PipelineSim (5-stg)</text>
+  <text x="504" y="130" class="b">5-geo L1D Cache</text>
+
+  <line x1="685" y1="102" x2="721" y2="102" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-light)" class="flow"/>
+
+  <!-- Stage 4 -->
+  <rect x="728" y="54" width="175" height="96" rx="8" fill="#FFFFFF" stroke="#16A34A"/>
+  <text x="742" y="78" class="h">4. Verification</text>
+  <text x="742" y="98" class="b">Python 64b truth</text>
+  <text x="742" y="114" class="b">Cycle accounting</text>
+  <text x="742" y="130" class="b">1,189 live formulas</text>
+
+  <line x1="903" y1="102" x2="939" y2="102" stroke="#16A34A" stroke-width="2" marker-end="url(#arr-light)" class="flow"/>
+
+  <!-- Stage 5 -->
+  <rect x="946" y="54" width="150" height="96" rx="8" fill="#FFFFFF" stroke="#16A34A"/>
+  <text x="960" y="78" class="h">5. Frontier</text>
+  <text x="960" y="98" class="b">V5: 2.26x / 0.00%</text>
+  <text x="960" y="114" class="b">L1D: -50.0% miss</text>
+  <text x="960" y="130" class="b">RV+FMA: 3.12x</text>
+
+  <!-- Detected Edge Cases & Regressions -->
+  <path d="M 815 150 L 815 182 L 88 182" fill="none" stroke="#DC2626" stroke-width="1.6" class="flow"/>
+  <rect x="24" y="182" width="1072" height="76" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-dasharray="4 3"/>
+  <text x="40" y="206" class="tag" fill="#DC2626">DETECTED HARDWARE &amp; NUMERICAL FAILURES:</text>
+  <text x="40" y="226" class="b">• Small-N Unroll Regression: V4 4x (88 insts) trails V3/V5 (86 insts) at N=5</text>
+  <text x="40" y="244" class="b">• Catastrophic Cancellation: V2–V4 single-pass float hit 564.94% error at M=10⁵ &amp; 100% collapse (0.0) at M≥2.5e5</text>
+  <text x="640" y="226" class="b">• Pipeline Bottleneck: V6 Welford triggers 964 FP RAW stalls (2,099 cyc, 0.93x vs V0)</text>
+  <text x="640" y="244" class="b">• MARS Built-in Bug: GUI InstructionStatistics misclassifies COP1 FP ops (fixed in MarsProfiler)</text>
+</svg>

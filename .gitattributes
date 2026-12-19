@@ -1,0 +1,19 @@
+# Protect exact raw bytes of experimental archives, documents, and assembly traces
+* text=auto eol=lf
+
+*.json binary
+*.xlsx binary
+*.pdf binary
+*.docx binary
+*.png binary
+*.gif binary
+*.asm text eol=lf
+*.s text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.svg text eol=lf

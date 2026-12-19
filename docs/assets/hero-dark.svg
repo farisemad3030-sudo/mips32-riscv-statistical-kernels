@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" role="img" aria-label="MIPS32 and RISC-V Statistical Kernel Optimization Hero Banner">
+  <defs>
+    <linearGradient id="hero-bg-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1424"/>
+    </linearGradient>
+    <linearGradient id="hero-accent-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <pattern id="hero-grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#131D33" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .title { font: 700 32px 'Space Grotesk', 'Inter', system-ui, sans-serif; fill: #F8FAFC; letter-spacing: -0.02em; }
+    .sub { font: 500 15px 'Inter', system-ui, sans-serif; fill: #94A3B8; }
+    .eyebrow { font: 700 12px 'JetBrains Mono', monospace; fill: #38BDF8; letter-spacing: 0.08em; }
+    .mono { font: 600 12px 'JetBrains Mono', monospace; fill: #F8FAFC; }
+    .muted-mono { font: 500 11px 'JetBrains Mono', monospace; fill: #94A3B8; }
+    .kpi { font: 700 22px 'JetBrains Mono', monospace; fill: #F8FAFC; }
+    .pulse { animation: pulse-dark 2.6s ease-in-out infinite; }
+    .trace-a { stroke-dasharray: 8 10; animation: flow-dark 3.2s linear infinite; }
+    .trace-b { stroke-dasharray: 6 12; animation: flow-dark 4.0s linear infinite; }
+    @keyframes pulse-dark { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+    @keyframes flow-dark { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse, .trace-a, .trace-b { animation: none !important; }
+    }
+  </style>
+
+  <rect width="1200" height="400" rx="14" fill="url(#hero-bg-dark)"/>
+  <rect width="1200" height="400" rx="14" fill="url(#hero-grid-dark)" opacity="0.65"/>
+  <rect x="1" y="1" width="1198" height="398" rx="14" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Top Eyebrow -->
+  <circle cx="48" cy="48" r="5" fill="#2DD4BF" class="pulse"/>
+  <text x="64" y="52" class="eyebrow">ECE 342 · COMPUTER ORGANIZATION RESEARCH · MIPS32 &amp; RISC-V RV32FD</text>
+
+  <!-- Title & Subtitle -->
+  <text x="42" y="102" class="title">Statistical Kernel Optimization &amp;</text>
+  <text x="42" y="140" class="title">Dynamic Instruction Profiling</text>
+  <text x="42" y="176" class="sub">Seven-kernel MIPS32 ablation (V0–V6), trace-driven 5-stage + COP1 scoreboard,</text>
+  <text x="42" y="198" class="sub">5-geometry L1D cache simulation, and RISC-V RV32FD cross-ISA FMA acceleration.</text>
+
+  <!-- Verified KPI Strip -->
+  <g transform="translate(42, 234)">
+    <rect width="142" height="72" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="14" y="30" class="kpi" fill="#38BDF8">280 / 497</text>
+    <text x="14" y="52" class="muted-mono">Configs / Runs</text>
+
+    <rect x="154" width="142" height="72" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="168" y="30" class="kpi" fill="#2DD4BF">2.38x</text>
+    <text x="168" y="52" class="muted-mono">MIPS Sim Pipe</text>
+
+    <rect x="308" width="142" height="72" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="322" y="30" class="kpi" fill="#22C55E">0.000%</text>
+    <text x="322" y="52" class="muted-mono">V5 Double Err</text>
+
+    <rect x="462" width="150" height="72" rx="8" fill="#0F172A" stroke="#1E293B"/>
+    <text x="476" y="30" class="kpi" fill="#38BDF8">3.12x</text>
+    <text x="476" y="52" class="muted-mono">RISC-V fmadd.d</text>
+  </g>
+
+  <text x="42" y="346" class="muted-mono">Authors: Faris Emad · Omar Mohsen Ahmed · Omar Khaled · Moaz Saber</text>
+  <text x="42" y="366" class="muted-mono">Verified on MARS 4.5 · SPIM 8.0 (QtSPIM) · RARS 1.6 (RV32FD)</text>
+
+  <!-- Right Panel: Animated Pipeline & ISA Architecture Telemetry -->
+  <g transform="translate(680, 38)">
+    <rect width="480" height="324" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.2"/>
+    <text x="20" y="28" class="eyebrow">LIVE SCOREBOARD &amp; CROSS-ISA TRACE (N=50)</text>
+    <line x1="20" y1="40" x2="460" y2="40" stroke="#1E293B"/>
+
+    <!-- 5 Pipeline Stages -->
+    <g transform="translate(20, 56)">
+      <rect width="74" height="44" rx="6" fill="#0D1424" stroke="#38BDF8"/>
+      <text x="37" y="20" text-anchor="middle" class="mono">IF</text>
+      <text x="37" y="35" text-anchor="middle" class="muted-mono">fetch</text>
+
+      <line x1="74" y1="22" x2="92" y2="22" stroke="#38BDF8" stroke-width="2" class="trace-a"/>
+      <rect x="92" width="74" height="44" rx="6" fill="#0D1424" stroke="#38BDF8"/>
+      <text x="129" y="20" text-anchor="middle" class="mono">ID</text>
+      <text x="129" y="35" text-anchor="middle" class="muted-mono">decode</text>
+
+      <line x1="166" y1="22" x2="184" y2="22" stroke="#2DD4BF" stroke-width="2" class="trace-a"/>
+      <rect x="184" width="74" height="44" rx="6" fill="#0D1424" stroke="#2DD4BF"/>
+      <text x="221" y="20" text-anchor="middle" class="mono">EX</text>
+      <text x="221" y="35" text-anchor="middle" class="muted-mono">COP1</text>
+
+      <line x1="258" y1="22" x2="276" y2="22" stroke="#2DD4BF" stroke-width="2" class="trace-a"/>
+      <rect x="276" width="74" height="44" rx="6" fill="#0D1424" stroke="#2DD4BF"/>
+      <text x="313" y="20" text-anchor="middle" class="mono">MEM</text>
+      <text x="313" y="35" text-anchor="middle" class="muted-mono">L1D 50%</text>
+
+      <line x1="350" y1="22" x2="368" y2="22" stroke="#22C55E" stroke-width="2" class="trace-b"/>
+      <rect x="368" width="72" height="44" rx="6" fill="#0D1424" stroke="#22C55E"/>
+      <text x="404" y="20" text-anchor="middle" class="mono">WB</text>
+      <text x="404" y="35" text-anchor="middle" class="muted-mono">retire</text>
+    </g>
+
+    <!-- Trace comparison bars -->
+    <g transform="translate(20, 122)">
+      <text x="0" y="14" class="muted-mono">V0 Baseline (2P)       1,228 inst | 1,950 cyc | 100 lw</text>
+      <rect x="0" y="22" width="440" height="8" rx="4" fill="#131D33"/>
+      <rect x="0" y="22" width="400" height="8" rx="4" fill="#94A3B8"/>
+
+      <text x="0" y="54" class="muted-mono">V6 Welford (Float)       929 inst | 2,099 cyc | 964 RAW</text>
+      <rect x="0" y="62" width="440" height="8" rx="4" fill="#131D33"/>
+      <rect x="0" y="62" width="430" height="8" rx="4" fill="#F87171"/>
+
+      <text x="0" y="94" class="mono">V5 1P 2x Double          610 inst |   861 cyc | 0.000% err</text>
+      <rect x="0" y="102" width="440" height="8" rx="4" fill="#131D33"/>
+      <rect x="0" y="102" width="177" height="8" rx="4" fill="url(#hero-accent-dark)"/>
+
+      <text x="0" y="134" class="mono">RV-V5-FMA (fmadd.d)      407 inst | 3.02x Spd | -50% L1D</text>
+      <rect x="0" y="142" width="440" height="8" rx="4" fill="#131D33"/>
+      <rect x="0" y="142" width="132" height="8" rx="4" fill="#22C55E"/>
+    </g>
+
+    <circle cx="28" cy="300" r="4" fill="#22C55E" class="pulse"/>
+    <text x="40" y="304" class="muted-mono">Load-Use Stalls Eliminated: 100 → 0 (100% reduction in V3 &amp; V5)</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this benchmark suite, profiler, or IEEE paper in your research, please cite it as below."
+title: "Software Optimization and Dynamic Instruction Profiling for MIPS32 Statistical Kernels: Balancing Loop Unrolling, Single-Pass Traversal, and IEEE-754 Numerical Stability"
+type: software
+authors:
+  - family-names: Emad
+    given-names: Faris
+  - family-names: Mohsen Ahmed
+    given-names: Omar
+  - family-names: Khaled
+    given-names: Omar
+  - family-names: Saber
+    given-names: Moaz
+repository-code: "https://github.com/farisemad3030-sudo/mips32-riscv-statistical-kernels"
+url: "https://farisemad3030-sudo.github.io/mips32-riscv-statistical-kernels/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-18"
+keywords:
+  - mips32
+  - risc-v
+  - rv32fd
+  - instruction-profiling
+  - loop-unrolling
+  - numerical-stability
+  - welford-algorithm
+  - l1-cache-simulation
+  - computer-architecture

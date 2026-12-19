@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" width="100%" role="img" aria-label="Recorded Catastrophic Cancellation Demonstration at M=100,000">
+  <style>
+    .h { font: 700 13px 'Space Grotesk', sans-serif; fill: #F8FAFC; }
+    .m { font: 500 11.5px 'JetBrains Mono', monospace; fill: #94A3B8; }
+    .v { font: 700 15px 'JetBrains Mono', monospace; }
+    .blink { animation: bl-dark 2.0s ease-in-out infinite; }
+    @keyframes bl-dark { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @media (prefers-reduced-motion: reduce) { .blink { animation: none !important; } }
+  </style>
+  <rect width="1120" height="260" rx="12" fill="#070B14" stroke="#1E293B"/>
+  <text x="24" y="30" class="m" fill="#38BDF8">RECORDED STRESS TEST (MARS 4.5 + SPIM 8.0) · N=20, Offset M=100,000 · True Variance = 154.00</text>
+
+  <!-- Card 1: V3 Single-Pass Float -->
+  <rect x="24" y="50" width="340" height="186" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.4"/>
+  <text x="42" y="76" class="h">V3: Single-Pass 2x (binary32)</text>
+  <text x="42" y="98" class="m">E[X²] ≈ 10¹⁰ → float ULP = 1024</text>
+  <text x="42" y="118" class="m">E[X²] - Mean² rounds to:</text>
+  <text x="42" y="148" class="v blink" fill="#F87171">Var = 1,024.00  (+564.94% Err)</text>
+  <text x="42" y="176" class="m">At M ≥ 250,000: Var = 0.00 (collapse)</text>
+  <text x="42" y="216" class="m">MIPS N=50: 610 insts | 820 sim cyc</text>
+
+  <!-- Card 2: V6 Welford Float -->
+  <rect x="390" y="50" width="340" height="186" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.4"/>
+  <text x="408" y="76" class="h">V6: Welford Online (binary32)</text>
+  <text x="408" y="98" class="m">Mean-centered delta/k avoids X²</text>
+  <text x="408" y="118" class="m">Recorded output (stable):</text>
+  <text x="408" y="148" class="v" fill="#FBBF24">Var = 154.14   (0.09% Err)</text>
+  <text x="408" y="176" class="m" fill="#F87171">Cost: 51 div.s (50 loop) → 964 FP RAW</text>
+  <text x="408" y="216" class="m">MIPS N=50: 929 insts | 2,099 cyc (0.93x)</text>
+
+  <!-- Card 3: V5 Double & RV-V5-FMA -->
+  <rect x="756" y="50" width="340" height="186" rx="8" fill="#0F172A" stroke="#22C55E" stroke-width="1.4"/>
+  <text x="774" y="76" class="h">V5 / RV-V5-FMA (binary64 Double)</text>
+  <text x="774" y="98" class="m">53-bit significand keeps exact tail</text>
+  <text x="774" y="118" class="m">Recorded across M=0 .. 1,000,000:</text>
+  <text x="774" y="148" class="v" fill="#22C55E">Var = 154.00   (0.000% Err)</text>
+  <text x="774" y="176" class="m" fill="#2DD4BF">2.44x faster than Welford V6 (N=50)</text>
+  <text x="774" y="216" class="m">MIPS: 861 cyc | RV-FMA: 407 insts</text>
+</svg>

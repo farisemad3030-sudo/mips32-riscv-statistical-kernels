@@ -1,0 +1,36 @@
+# Python & Java build caches
+__pycache__/
+*.pyc
+*.pyo
+*.class
+.pytest_cache/
+
+# Local simulator JARs / binaries (downloaded by users for re-running benchmarks)
+tools/
+*.jar
+
+# OS / Office / LaTeX temporary artifacts
+.~lock*
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+paper/main.pdf
+
+# Website dependencies & build artifacts
+website/node_modules/
+website/dist/
+website/public/downloads/
+*.tsbuildinfo
+.env
+.env.*
+
+# Local course guides, rubric PDFs & submission archives
+STUDY_GUIDE_*.md
+VIDEO_GUIDE.md
+ProjectDesc.pdf
+ProjectRubric.pdf
+Submission_Package_ECE342.zip
+/ECE342_Experiment_Recording.mp4

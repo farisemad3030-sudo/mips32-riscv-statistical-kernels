@@ -1,0 +1,2343 @@
+{
+  "scaling": [
+    {
+      "N": 5,
+      "rv_id": "RV-V0",
+      "mips_equiv": "V0",
+      "name": "RISC-V Baseline 2-Pass",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 120,
+        "static": 34,
+        "alu": 41,
+        "jump": 10,
+        "branch": 23,
+        "memory": 10,
+        "fp": 36,
+        "other": 0,
+        "lw": 10,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 16,
+          "addi": 13,
+          "beq": 12,
+          "bge": 11,
+          "fadd.s": 10,
+          "fcvt.s.w": 13,
+          "fdiv.s": 2,
+          "fmul.s": 5,
+          "fsqrt.s": 1,
+          "fsub.s": 5,
+          "jal": 10,
+          "lui": 2,
+          "lw": 10,
+          "slli": 10
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 10,
+          "hits": 8,
+          "misses": 2,
+          "hit_rate": 80.0,
+          "miss_rate": 20.0
+        },
+        "dm_1KB": {
+          "accesses": 10,
+          "hits": 8,
+          "misses": 2,
+          "hit_rate": 80.0,
+          "miss_rate": 20.0
+        },
+        "dm_2KB": {
+          "accesses": 10,
+          "hits": 8,
+          "misses": 2,
+          "hit_rate": 80.0,
+          "miss_rate": 20.0
+        },
+        "lru2_2KB": {
+          "accesses": 10,
+          "hits": 8,
+          "misses": 2,
+          "hit_rate": 80.0,
+          "miss_rate": 20.0
+        },
+        "dm_4KB": {
+          "accesses": 10,
+          "hits": 8,
+          "misses": 2,
+          "hit_rate": 80.0,
+          "miss_rate": 20.0
+        }
+      },
+      "mips_equiv_ic": 143,
+      "mips_equiv_static": 41,
+      "mips_v0_ic": 143,
+      "reduction_vs_same_mips_pct": 16.08,
+      "reduction_vs_mips_v0_pct": 16.08,
+      "speedup_vs_mips_v0": 1.1917,
+      "verified": true
+    },
+    {
+      "N": 5,
+      "rv_id": "RV-V3",
+      "mips_equiv": "V3",
+      "name": "RISC-V Single-Pass 2x (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 69,
+        "static": 52,
+        "alu": 16,
+        "jump": 2,
+        "branch": 16,
+        "memory": 5,
+        "fp": 30,
+        "other": 0,
+        "lw": 5,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 8,
+          "addi": 3,
+          "andi": 1,
+          "beq": 5,
+          "bge": 11,
+          "fadd.s": 10,
+          "fcvt.s.w": 7,
+          "fdiv.s": 2,
+          "flt.s": 1,
+          "fmul.s": 6,
+          "fsgnj.s": 2,
+          "fsqrt.s": 1,
+          "fsub.s": 1,
+          "jal": 2,
+          "lui": 2,
+          "lw": 5,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_1KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "lru2_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_4KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        }
+      },
+      "mips_equiv_ic": 86,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 143,
+      "reduction_vs_same_mips_pct": 19.77,
+      "reduction_vs_mips_v0_pct": 51.75,
+      "speedup_vs_mips_v0": 2.0725,
+      "verified": true
+    },
+    {
+      "N": 5,
+      "rv_id": "RV-V5",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x (Double)",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 69,
+        "static": 52,
+        "alu": 16,
+        "jump": 2,
+        "branch": 16,
+        "memory": 5,
+        "fp": 30,
+        "other": 0,
+        "lw": 5,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 8,
+          "addi": 3,
+          "andi": 1,
+          "beq": 5,
+          "bge": 11,
+          "fadd.d": 10,
+          "fcvt.d.w": 7,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmul.d": 6,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "fsub.d": 1,
+          "jal": 2,
+          "lui": 2,
+          "lw": 5,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_1KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "lru2_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_4KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        }
+      },
+      "mips_equiv_ic": 86,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 143,
+      "reduction_vs_same_mips_pct": 19.77,
+      "reduction_vs_mips_v0_pct": 51.75,
+      "speedup_vs_mips_v0": 2.0725,
+      "verified": true
+    },
+    {
+      "N": 5,
+      "rv_id": "RV-V5-FMA",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x + FMA",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 63,
+        "static": 48,
+        "alu": 16,
+        "jump": 2,
+        "branch": 16,
+        "memory": 5,
+        "fp": 24,
+        "other": 0,
+        "lw": 5,
+        "fmadd": 5,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 8,
+          "addi": 3,
+          "andi": 1,
+          "beq": 5,
+          "bge": 11,
+          "fadd.d": 5,
+          "fcvt.d.w": 7,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmadd.d": 5,
+          "fnmsub.d": 1,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "jal": 2,
+          "lui": 2,
+          "lw": 5,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_1KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "lru2_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_4KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        }
+      },
+      "mips_equiv_ic": 86,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 143,
+      "reduction_vs_same_mips_pct": 26.74,
+      "reduction_vs_mips_v0_pct": 55.94,
+      "speedup_vs_mips_v0": 2.2698,
+      "verified": true
+    },
+    {
+      "N": 5,
+      "rv_id": "RV-V6",
+      "mips_equiv": "V6",
+      "name": "RISC-V Welford 1-Pass (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 92,
+        "static": 31,
+        "alu": 18,
+        "jump": 5,
+        "branch": 17,
+        "memory": 5,
+        "fp": 47,
+        "other": 0,
+        "lw": 5,
+        "fmadd": 5,
+        "fdiv": 6,
+        "mnemonics": {
+          "add": 8,
+          "addi": 7,
+          "beq": 6,
+          "bge": 11,
+          "fadd.s": 15,
+          "fcvt.s.w": 7,
+          "fdiv.s": 6,
+          "fmadd.s": 5,
+          "fsgnj.s": 3,
+          "fsqrt.s": 1,
+          "fsub.s": 10,
+          "jal": 5,
+          "lui": 2,
+          "lw": 5,
+          "slli": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_1KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "lru2_2KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        },
+        "dm_4KB": {
+          "accesses": 5,
+          "hits": 3,
+          "misses": 2,
+          "hit_rate": 60.0,
+          "miss_rate": 40.0
+        }
+      },
+      "mips_equiv_ic": 114,
+      "mips_equiv_static": 37,
+      "mips_v0_ic": 143,
+      "reduction_vs_same_mips_pct": 19.3,
+      "reduction_vs_mips_v0_pct": 35.66,
+      "speedup_vs_mips_v0": 1.5543,
+      "verified": true
+    },
+    {
+      "N": 10,
+      "rv_id": "RV-V0",
+      "mips_equiv": "V0",
+      "name": "RISC-V Baseline 2-Pass",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 219,
+        "static": 34,
+        "alu": 70,
+        "jump": 20,
+        "branch": 43,
+        "memory": 20,
+        "fp": 66,
+        "other": 0,
+        "lw": 20,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 25,
+          "addi": 23,
+          "beq": 22,
+          "bge": 21,
+          "fadd.s": 20,
+          "fcvt.s.w": 23,
+          "fdiv.s": 2,
+          "fmul.s": 10,
+          "fsqrt.s": 1,
+          "fsub.s": 10,
+          "jal": 20,
+          "lui": 2,
+          "lw": 20,
+          "slli": 20
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 20,
+          "hits": 17,
+          "misses": 3,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "dm_1KB": {
+          "accesses": 20,
+          "hits": 17,
+          "misses": 3,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "dm_2KB": {
+          "accesses": 20,
+          "hits": 17,
+          "misses": 3,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "lru2_2KB": {
+          "accesses": 20,
+          "hits": 17,
+          "misses": 3,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "dm_4KB": {
+          "accesses": 20,
+          "hits": 17,
+          "misses": 3,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        }
+      },
+      "mips_equiv_ic": 262,
+      "mips_equiv_static": 41,
+      "mips_v0_ic": 262,
+      "reduction_vs_same_mips_pct": 16.41,
+      "reduction_vs_mips_v0_pct": 16.41,
+      "speedup_vs_mips_v0": 1.1963,
+      "verified": true
+    },
+    {
+      "N": 10,
+      "rv_id": "RV-V3",
+      "mips_equiv": "V3",
+      "name": "RISC-V Single-Pass 2x (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 112,
+        "static": 52,
+        "alu": 18,
+        "jump": 5,
+        "branch": 29,
+        "memory": 10,
+        "fp": 50,
+        "other": 0,
+        "lw": 10,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 7,
+          "addi": 6,
+          "andi": 1,
+          "beq": 8,
+          "bge": 21,
+          "fadd.s": 20,
+          "fcvt.s.w": 12,
+          "fdiv.s": 2,
+          "flt.s": 1,
+          "fmul.s": 11,
+          "fsgnj.s": 2,
+          "fsqrt.s": 1,
+          "fsub.s": 1,
+          "jal": 5,
+          "lui": 2,
+          "lw": 10,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 144,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 262,
+      "reduction_vs_same_mips_pct": 22.22,
+      "reduction_vs_mips_v0_pct": 57.25,
+      "speedup_vs_mips_v0": 2.3393,
+      "verified": true
+    },
+    {
+      "N": 10,
+      "rv_id": "RV-V5",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x (Double)",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 112,
+        "static": 52,
+        "alu": 18,
+        "jump": 5,
+        "branch": 29,
+        "memory": 10,
+        "fp": 50,
+        "other": 0,
+        "lw": 10,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 7,
+          "addi": 6,
+          "andi": 1,
+          "beq": 8,
+          "bge": 21,
+          "fadd.d": 20,
+          "fcvt.d.w": 12,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmul.d": 11,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "fsub.d": 1,
+          "jal": 5,
+          "lui": 2,
+          "lw": 10,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 144,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 262,
+      "reduction_vs_same_mips_pct": 22.22,
+      "reduction_vs_mips_v0_pct": 57.25,
+      "speedup_vs_mips_v0": 2.3393,
+      "verified": true
+    },
+    {
+      "N": 10,
+      "rv_id": "RV-V5-FMA",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x + FMA",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 101,
+        "static": 48,
+        "alu": 18,
+        "jump": 5,
+        "branch": 29,
+        "memory": 10,
+        "fp": 39,
+        "other": 0,
+        "lw": 10,
+        "fmadd": 10,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 7,
+          "addi": 6,
+          "andi": 1,
+          "beq": 8,
+          "bge": 21,
+          "fadd.d": 10,
+          "fcvt.d.w": 12,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmadd.d": 10,
+          "fnmsub.d": 1,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "jal": 5,
+          "lui": 2,
+          "lw": 10,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 144,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 262,
+      "reduction_vs_same_mips_pct": 29.86,
+      "reduction_vs_mips_v0_pct": 61.45,
+      "speedup_vs_mips_v0": 2.5941,
+      "verified": true
+    },
+    {
+      "N": 10,
+      "rv_id": "RV-V6",
+      "mips_equiv": "V6",
+      "name": "RISC-V Welford 1-Pass (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 161,
+        "static": 31,
+        "alu": 22,
+        "jump": 10,
+        "branch": 32,
+        "memory": 10,
+        "fp": 87,
+        "other": 0,
+        "lw": 10,
+        "fmadd": 10,
+        "fdiv": 11,
+        "mnemonics": {
+          "add": 7,
+          "addi": 12,
+          "beq": 11,
+          "bge": 21,
+          "fadd.s": 30,
+          "fcvt.s.w": 12,
+          "fdiv.s": 11,
+          "fmadd.s": 10,
+          "fsgnj.s": 3,
+          "fsqrt.s": 1,
+          "fsub.s": 20,
+          "jal": 10,
+          "lui": 2,
+          "lw": 10,
+          "slli": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 10,
+          "hits": 7,
+          "misses": 3,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 203,
+      "mips_equiv_static": 37,
+      "mips_v0_ic": 262,
+      "reduction_vs_same_mips_pct": 20.69,
+      "reduction_vs_mips_v0_pct": 38.55,
+      "speedup_vs_mips_v0": 1.6273,
+      "verified": true
+    },
+    {
+      "N": 20,
+      "rv_id": "RV-V0",
+      "mips_equiv": "V0",
+      "name": "RISC-V Baseline 2-Pass",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 425,
+        "static": 34,
+        "alu": 136,
+        "jump": 40,
+        "branch": 83,
+        "memory": 40,
+        "fp": 126,
+        "other": 0,
+        "lw": 40,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 51,
+          "addi": 43,
+          "beq": 42,
+          "bge": 41,
+          "fadd.s": 40,
+          "fcvt.s.w": 43,
+          "fdiv.s": 2,
+          "fmul.s": 20,
+          "fsqrt.s": 1,
+          "fsub.s": 20,
+          "jal": 40,
+          "lui": 2,
+          "lw": 40,
+          "slli": 40
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 40,
+          "hits": 34,
+          "misses": 6,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "dm_1KB": {
+          "accesses": 40,
+          "hits": 34,
+          "misses": 6,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "dm_2KB": {
+          "accesses": 40,
+          "hits": 34,
+          "misses": 6,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "lru2_2KB": {
+          "accesses": 40,
+          "hits": 34,
+          "misses": 6,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        },
+        "dm_4KB": {
+          "accesses": 40,
+          "hits": 34,
+          "misses": 6,
+          "hit_rate": 85.0,
+          "miss_rate": 15.0
+        }
+      },
+      "mips_equiv_ic": 508,
+      "mips_equiv_static": 41,
+      "mips_v0_ic": 508,
+      "reduction_vs_same_mips_pct": 16.34,
+      "reduction_vs_mips_v0_pct": 16.34,
+      "speedup_vs_mips_v0": 1.1953,
+      "verified": true
+    },
+    {
+      "N": 20,
+      "rv_id": "RV-V3",
+      "mips_equiv": "V3",
+      "name": "RISC-V Single-Pass 2x (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 203,
+        "static": 52,
+        "alu": 29,
+        "jump": 10,
+        "branch": 54,
+        "memory": 20,
+        "fp": 90,
+        "other": 0,
+        "lw": 20,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 13,
+          "addi": 11,
+          "andi": 1,
+          "beq": 13,
+          "bge": 41,
+          "fadd.s": 40,
+          "fcvt.s.w": 22,
+          "fdiv.s": 2,
+          "flt.s": 1,
+          "fmul.s": 21,
+          "fsgnj.s": 2,
+          "fsqrt.s": 1,
+          "fsub.s": 1,
+          "jal": 10,
+          "lui": 2,
+          "lw": 20,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 265,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 508,
+      "reduction_vs_same_mips_pct": 23.4,
+      "reduction_vs_mips_v0_pct": 60.04,
+      "speedup_vs_mips_v0": 2.5025,
+      "verified": true
+    },
+    {
+      "N": 20,
+      "rv_id": "RV-V5",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x (Double)",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 203,
+        "static": 52,
+        "alu": 29,
+        "jump": 10,
+        "branch": 54,
+        "memory": 20,
+        "fp": 90,
+        "other": 0,
+        "lw": 20,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 13,
+          "addi": 11,
+          "andi": 1,
+          "beq": 13,
+          "bge": 41,
+          "fadd.d": 40,
+          "fcvt.d.w": 22,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmul.d": 21,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "fsub.d": 1,
+          "jal": 10,
+          "lui": 2,
+          "lw": 20,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 265,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 508,
+      "reduction_vs_same_mips_pct": 23.4,
+      "reduction_vs_mips_v0_pct": 60.04,
+      "speedup_vs_mips_v0": 2.5025,
+      "verified": true
+    },
+    {
+      "N": 20,
+      "rv_id": "RV-V5-FMA",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x + FMA",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 182,
+        "static": 48,
+        "alu": 29,
+        "jump": 10,
+        "branch": 54,
+        "memory": 20,
+        "fp": 69,
+        "other": 0,
+        "lw": 20,
+        "fmadd": 20,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 13,
+          "addi": 11,
+          "andi": 1,
+          "beq": 13,
+          "bge": 41,
+          "fadd.d": 20,
+          "fcvt.d.w": 22,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmadd.d": 20,
+          "fnmsub.d": 1,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "jal": 10,
+          "lui": 2,
+          "lw": 20,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 265,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 508,
+      "reduction_vs_same_mips_pct": 31.32,
+      "reduction_vs_mips_v0_pct": 64.17,
+      "speedup_vs_mips_v0": 2.7912,
+      "verified": true
+    },
+    {
+      "N": 20,
+      "rv_id": "RV-V6",
+      "mips_equiv": "V6",
+      "name": "RISC-V Welford 1-Pass (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 307,
+        "static": 31,
+        "alu": 38,
+        "jump": 20,
+        "branch": 62,
+        "memory": 20,
+        "fp": 167,
+        "other": 0,
+        "lw": 20,
+        "fmadd": 20,
+        "fdiv": 21,
+        "mnemonics": {
+          "add": 13,
+          "addi": 22,
+          "beq": 21,
+          "bge": 41,
+          "fadd.s": 60,
+          "fcvt.s.w": 22,
+          "fdiv.s": 21,
+          "fmadd.s": 20,
+          "fsgnj.s": 3,
+          "fsqrt.s": 1,
+          "fsub.s": 40,
+          "jal": 20,
+          "lui": 2,
+          "lw": 20,
+          "slli": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_1KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "lru2_2KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        },
+        "dm_4KB": {
+          "accesses": 20,
+          "hits": 14,
+          "misses": 6,
+          "hit_rate": 70.0,
+          "miss_rate": 30.0
+        }
+      },
+      "mips_equiv_ic": 389,
+      "mips_equiv_static": 37,
+      "mips_v0_ic": 508,
+      "reduction_vs_same_mips_pct": 21.08,
+      "reduction_vs_mips_v0_pct": 39.57,
+      "speedup_vs_mips_v0": 1.6547,
+      "verified": true
+    },
+    {
+      "N": 50,
+      "rv_id": "RV-V0",
+      "mips_equiv": "V0",
+      "name": "RISC-V Baseline 2-Pass",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 1025,
+        "static": 34,
+        "alu": 316,
+        "jump": 100,
+        "branch": 203,
+        "memory": 100,
+        "fp": 306,
+        "other": 0,
+        "lw": 100,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 111,
+          "addi": 103,
+          "beq": 102,
+          "bge": 101,
+          "fadd.s": 100,
+          "fcvt.s.w": 103,
+          "fdiv.s": 2,
+          "fmul.s": 50,
+          "fsqrt.s": 1,
+          "fsub.s": 50,
+          "jal": 100,
+          "lui": 2,
+          "lw": 100,
+          "slli": 100
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 100,
+          "hits": 87,
+          "misses": 13,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "dm_1KB": {
+          "accesses": 100,
+          "hits": 87,
+          "misses": 13,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "dm_2KB": {
+          "accesses": 100,
+          "hits": 87,
+          "misses": 13,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "lru2_2KB": {
+          "accesses": 100,
+          "hits": 87,
+          "misses": 13,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "dm_4KB": {
+          "accesses": 100,
+          "hits": 87,
+          "misses": 13,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        }
+      },
+      "mips_equiv_ic": 1228,
+      "mips_equiv_static": 41,
+      "mips_v0_ic": 1228,
+      "reduction_vs_same_mips_pct": 16.53,
+      "reduction_vs_mips_v0_pct": 16.53,
+      "speedup_vs_mips_v0": 1.198,
+      "verified": true
+    },
+    {
+      "N": 50,
+      "rv_id": "RV-V3",
+      "mips_equiv": "V3",
+      "name": "RISC-V Single-Pass 2x (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 458,
+        "static": 52,
+        "alu": 44,
+        "jump": 25,
+        "branch": 129,
+        "memory": 50,
+        "fp": 210,
+        "other": 0,
+        "lw": 50,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 13,
+          "addi": 26,
+          "andi": 1,
+          "beq": 28,
+          "bge": 101,
+          "fadd.s": 100,
+          "fcvt.s.w": 52,
+          "fdiv.s": 2,
+          "flt.s": 1,
+          "fmul.s": 51,
+          "fsgnj.s": 2,
+          "fsqrt.s": 1,
+          "fsub.s": 1,
+          "jal": 25,
+          "lui": 2,
+          "lw": 50,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 610,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 1228,
+      "reduction_vs_same_mips_pct": 24.92,
+      "reduction_vs_mips_v0_pct": 62.7,
+      "speedup_vs_mips_v0": 2.6812,
+      "verified": true
+    },
+    {
+      "N": 50,
+      "rv_id": "RV-V5",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x (Double)",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 458,
+        "static": 52,
+        "alu": 44,
+        "jump": 25,
+        "branch": 129,
+        "memory": 50,
+        "fp": 210,
+        "other": 0,
+        "lw": 50,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 13,
+          "addi": 26,
+          "andi": 1,
+          "beq": 28,
+          "bge": 101,
+          "fadd.d": 100,
+          "fcvt.d.w": 52,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmul.d": 51,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "fsub.d": 1,
+          "jal": 25,
+          "lui": 2,
+          "lw": 50,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 610,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 1228,
+      "reduction_vs_same_mips_pct": 24.92,
+      "reduction_vs_mips_v0_pct": 62.7,
+      "speedup_vs_mips_v0": 2.6812,
+      "verified": true
+    },
+    {
+      "N": 50,
+      "rv_id": "RV-V5-FMA",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x + FMA",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 407,
+        "static": 48,
+        "alu": 44,
+        "jump": 25,
+        "branch": 129,
+        "memory": 50,
+        "fp": 159,
+        "other": 0,
+        "lw": 50,
+        "fmadd": 50,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 13,
+          "addi": 26,
+          "andi": 1,
+          "beq": 28,
+          "bge": 101,
+          "fadd.d": 50,
+          "fcvt.d.w": 52,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmadd.d": 50,
+          "fnmsub.d": 1,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "jal": 25,
+          "lui": 2,
+          "lw": 50,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 610,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 1228,
+      "reduction_vs_same_mips_pct": 33.28,
+      "reduction_vs_mips_v0_pct": 66.86,
+      "speedup_vs_mips_v0": 3.0172,
+      "verified": true
+    },
+    {
+      "N": 50,
+      "rv_id": "RV-V6",
+      "mips_equiv": "V6",
+      "name": "RISC-V Welford 1-Pass (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 727,
+        "static": 31,
+        "alu": 68,
+        "jump": 50,
+        "branch": 152,
+        "memory": 50,
+        "fp": 407,
+        "other": 0,
+        "lw": 50,
+        "fmadd": 50,
+        "fdiv": 51,
+        "mnemonics": {
+          "add": 13,
+          "addi": 52,
+          "beq": 51,
+          "bge": 101,
+          "fadd.s": 150,
+          "fcvt.s.w": 52,
+          "fdiv.s": 51,
+          "fmadd.s": 50,
+          "fsgnj.s": 3,
+          "fsqrt.s": 1,
+          "fsub.s": 100,
+          "jal": 50,
+          "lui": 2,
+          "lw": 50,
+          "slli": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 50,
+          "hits": 37,
+          "misses": 13,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 929,
+      "mips_equiv_static": 37,
+      "mips_v0_ic": 1228,
+      "reduction_vs_same_mips_pct": 21.74,
+      "reduction_vs_mips_v0_pct": 40.8,
+      "speedup_vs_mips_v0": 1.6891,
+      "verified": true
+    },
+    {
+      "N": 100,
+      "rv_id": "RV-V0",
+      "mips_equiv": "V0",
+      "name": "RISC-V Baseline 2-Pass",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 2020,
+        "static": 34,
+        "alu": 611,
+        "jump": 200,
+        "branch": 403,
+        "memory": 200,
+        "fp": 606,
+        "other": 0,
+        "lw": 200,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 206,
+          "addi": 203,
+          "beq": 202,
+          "bge": 201,
+          "fadd.s": 200,
+          "fcvt.s.w": 203,
+          "fdiv.s": 2,
+          "fmul.s": 100,
+          "fsqrt.s": 1,
+          "fsub.s": 100,
+          "jal": 200,
+          "lui": 2,
+          "lw": 200,
+          "slli": 200
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 200,
+          "hits": 174,
+          "misses": 26,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "dm_1KB": {
+          "accesses": 200,
+          "hits": 174,
+          "misses": 26,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "dm_2KB": {
+          "accesses": 200,
+          "hits": 174,
+          "misses": 26,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "lru2_2KB": {
+          "accesses": 200,
+          "hits": 174,
+          "misses": 26,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        },
+        "dm_4KB": {
+          "accesses": 200,
+          "hits": 174,
+          "misses": 26,
+          "hit_rate": 87.0,
+          "miss_rate": 13.0
+        }
+      },
+      "mips_equiv_ic": 2423,
+      "mips_equiv_static": 41,
+      "mips_v0_ic": 2423,
+      "reduction_vs_same_mips_pct": 16.63,
+      "reduction_vs_mips_v0_pct": 16.63,
+      "speedup_vs_mips_v0": 1.1995,
+      "verified": true
+    },
+    {
+      "N": 100,
+      "rv_id": "RV-V3",
+      "mips_equiv": "V3",
+      "name": "RISC-V Single-Pass 2x (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 878,
+        "static": 52,
+        "alu": 64,
+        "jump": 50,
+        "branch": 254,
+        "memory": 100,
+        "fp": 410,
+        "other": 0,
+        "lw": 100,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 8,
+          "addi": 51,
+          "andi": 1,
+          "beq": 53,
+          "bge": 201,
+          "fadd.s": 200,
+          "fcvt.s.w": 102,
+          "fdiv.s": 2,
+          "flt.s": 1,
+          "fmul.s": 101,
+          "fsgnj.s": 2,
+          "fsqrt.s": 1,
+          "fsub.s": 1,
+          "jal": 50,
+          "lui": 2,
+          "lw": 100,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 1180,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 2423,
+      "reduction_vs_same_mips_pct": 25.59,
+      "reduction_vs_mips_v0_pct": 63.76,
+      "speedup_vs_mips_v0": 2.7597,
+      "verified": true
+    },
+    {
+      "N": 100,
+      "rv_id": "RV-V5",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x (Double)",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 878,
+        "static": 52,
+        "alu": 64,
+        "jump": 50,
+        "branch": 254,
+        "memory": 100,
+        "fp": 410,
+        "other": 0,
+        "lw": 100,
+        "fmadd": 0,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 8,
+          "addi": 51,
+          "andi": 1,
+          "beq": 53,
+          "bge": 201,
+          "fadd.d": 200,
+          "fcvt.d.w": 102,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmul.d": 101,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "fsub.d": 1,
+          "jal": 50,
+          "lui": 2,
+          "lw": 100,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 1180,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 2423,
+      "reduction_vs_same_mips_pct": 25.59,
+      "reduction_vs_mips_v0_pct": 63.76,
+      "speedup_vs_mips_v0": 2.7597,
+      "verified": true
+    },
+    {
+      "N": 100,
+      "rv_id": "RV-V5-FMA",
+      "mips_equiv": "V5",
+      "name": "RISC-V Single-Pass 2x + FMA",
+      "precision": "double",
+      "rv_kernel": {
+        "total": 777,
+        "static": 48,
+        "alu": 64,
+        "jump": 50,
+        "branch": 254,
+        "memory": 100,
+        "fp": 309,
+        "other": 0,
+        "lw": 100,
+        "fmadd": 100,
+        "fdiv": 2,
+        "mnemonics": {
+          "add": 8,
+          "addi": 51,
+          "andi": 1,
+          "beq": 53,
+          "bge": 201,
+          "fadd.d": 100,
+          "fcvt.d.w": 102,
+          "fdiv.d": 2,
+          "flt.d": 1,
+          "fmadd.d": 100,
+          "fnmsub.d": 1,
+          "fsgnj.d": 2,
+          "fsqrt.d": 1,
+          "jal": 50,
+          "lui": 2,
+          "lw": 100,
+          "slli": 1,
+          "sub": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 1180,
+      "mips_equiv_static": 63,
+      "mips_v0_ic": 2423,
+      "reduction_vs_same_mips_pct": 34.15,
+      "reduction_vs_mips_v0_pct": 67.93,
+      "speedup_vs_mips_v0": 3.1184,
+      "verified": true
+    },
+    {
+      "N": 100,
+      "rv_id": "RV-V6",
+      "mips_equiv": "V6",
+      "name": "RISC-V Welford 1-Pass (Float)",
+      "precision": "float",
+      "rv_kernel": {
+        "total": 1422,
+        "static": 31,
+        "alu": 113,
+        "jump": 100,
+        "branch": 302,
+        "memory": 100,
+        "fp": 807,
+        "other": 0,
+        "lw": 100,
+        "fmadd": 100,
+        "fdiv": 101,
+        "mnemonics": {
+          "add": 8,
+          "addi": 102,
+          "beq": 101,
+          "bge": 201,
+          "fadd.s": 300,
+          "fcvt.s.w": 102,
+          "fdiv.s": 101,
+          "fmadd.s": 100,
+          "fsgnj.s": 3,
+          "fsqrt.s": 1,
+          "fsub.s": 200,
+          "jal": 100,
+          "lui": 2,
+          "lw": 100,
+          "slli": 1
+        }
+      },
+      "caches": {
+        "dm_512B": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_1KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "lru2_2KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        },
+        "dm_4KB": {
+          "accesses": 100,
+          "hits": 74,
+          "misses": 26,
+          "hit_rate": 74.0,
+          "miss_rate": 26.0
+        }
+      },
+      "mips_equiv_ic": 1824,
+      "mips_equiv_static": 37,
+      "mips_v0_ic": 2423,
+      "reduction_vs_same_mips_pct": 22.04,
+      "reduction_vs_mips_v0_pct": 41.31,
+      "speedup_vs_mips_v0": 1.7039,
+      "verified": true
+    }
+  ],
+  "stability_check": [
+    {
+      "offset": 100000,
+      "var": 154.0,
+      "std": 12.409673645990857,
+      "err_pct": 0.0
+    },
+    {
+      "offset": 1000000,
+      "var": 154.0,
+      "std": 12.409673645990857,
+      "err_pct": 0.0
+    }
+  ],
+  "cache_check": [
+    {
+      "N": 1024,
+      "rv_id": "RV-V0",
+      "kernel_ic": 20505,
+      "kernel_lw": 2048,
+      "caches": {
+        "dm_512B": {
+          "accesses": 2048,
+          "hits": 1534,
+          "misses": 514,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_1KB": {
+          "accesses": 2048,
+          "hits": 1534,
+          "misses": 514,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_2KB": {
+          "accesses": 2048,
+          "hits": 1534,
+          "misses": 514,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "lru2_2KB": {
+          "accesses": 2048,
+          "hits": 1534,
+          "misses": 514,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_4KB": {
+          "accesses": 2048,
+          "hits": 1789,
+          "misses": 259,
+          "hit_rate": 87.354,
+          "miss_rate": 12.646
+        }
+      }
+    },
+    {
+      "N": 1024,
+      "rv_id": "RV-V5",
+      "kernel_ic": 8737,
+      "kernel_lw": 1024,
+      "caches": {
+        "dm_512B": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_1KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_2KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "lru2_2KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_4KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        }
+      }
+    },
+    {
+      "N": 1024,
+      "rv_id": "RV-V5-FMA",
+      "kernel_ic": 7712,
+      "kernel_lw": 1024,
+      "caches": {
+        "dm_512B": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_1KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_2KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "lru2_2KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        },
+        "dm_4KB": {
+          "accesses": 1024,
+          "hits": 767,
+          "misses": 257,
+          "hit_rate": 74.902,
+          "miss_rate": 25.098
+        }
+      }
+    },
+    {
+      "N": 2048,
+      "rv_id": "RV-V0",
+      "kernel_ic": 40985,
+      "kernel_lw": 4096,
+      "caches": {
+        "dm_512B": {
+          "accesses": 4096,
+          "hits": 3070,
+          "misses": 1026,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_1KB": {
+          "accesses": 4096,
+          "hits": 3070,
+          "misses": 1026,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_2KB": {
+          "accesses": 4096,
+          "hits": 3070,
+          "misses": 1026,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "lru2_2KB": {
+          "accesses": 4096,
+          "hits": 3070,
+          "misses": 1026,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_4KB": {
+          "accesses": 4096,
+          "hits": 3070,
+          "misses": 1026,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        }
+      }
+    },
+    {
+      "N": 2048,
+      "rv_id": "RV-V5",
+      "kernel_ic": 17441,
+      "kernel_lw": 2048,
+      "caches": {
+        "dm_512B": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_1KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_2KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "lru2_2KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_4KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        }
+      }
+    },
+    {
+      "N": 2048,
+      "rv_id": "RV-V5-FMA",
+      "kernel_ic": 15392,
+      "kernel_lw": 2048,
+      "caches": {
+        "dm_512B": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_1KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_2KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "lru2_2KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        },
+        "dm_4KB": {
+          "accesses": 2048,
+          "hits": 1535,
+          "misses": 513,
+          "hit_rate": 74.951,
+          "miss_rate": 25.049
+        }
+      }
+    }
+  ]
+}

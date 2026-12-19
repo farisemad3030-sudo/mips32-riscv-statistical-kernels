@@ -1,0 +1,1502 @@
+[
+  {
+    "N": 64,
+    "array_bytes": 256,
+    "kernel_id": "V0",
+    "kernel_name": "Baseline 2-Pass",
+    "precision": "float",
+    "kernel_total_ic": 1559,
+    "kernel_lw": 128,
+    "caches": {
+      "dm_512B": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "dm_1KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "dm_2KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "lru2_2KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "dm_4KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      }
+    },
+    "amat_dm1kb_cyc": 3.656,
+    "amat_dm2kb_cyc": 3.656,
+    "miss_stall_dm1kb_cyc": 340.0,
+    "miss_stall_dm2kb_cyc": 340.0
+  },
+  {
+    "N": 64,
+    "array_bytes": 256,
+    "kernel_id": "V1",
+    "kernel_name": "2-Pass + 2x Unrolled",
+    "precision": "float",
+    "kernel_total_ic": 1243,
+    "kernel_lw": 128,
+    "caches": {
+      "dm_512B": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "dm_1KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "dm_2KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "lru2_2KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      },
+      "dm_4KB": {
+        "accesses": 128,
+        "hits": 111,
+        "misses": 17,
+        "hit_rate": 86.719,
+        "miss_rate": 13.281
+      }
+    },
+    "amat_dm1kb_cyc": 3.656,
+    "amat_dm2kb_cyc": 3.656,
+    "miss_stall_dm1kb_cyc": 340.0,
+    "miss_stall_dm2kb_cyc": 340.0
+  },
+  {
+    "N": 64,
+    "array_bytes": 256,
+    "kernel_id": "V3",
+    "kernel_name": "Single-Pass 2x (Float)",
+    "precision": "float",
+    "kernel_total_ic": 766,
+    "kernel_lw": 64,
+    "caches": {
+      "dm_512B": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_1KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_2KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "lru2_2KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_4KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      }
+    },
+    "amat_dm1kb_cyc": 6.313,
+    "amat_dm2kb_cyc": 6.313,
+    "miss_stall_dm1kb_cyc": 340.0,
+    "miss_stall_dm2kb_cyc": 340.0
+  },
+  {
+    "N": 64,
+    "array_bytes": 256,
+    "kernel_id": "V5",
+    "kernel_name": "Single-Pass 2x (Double)",
+    "precision": "double",
+    "kernel_total_ic": 766,
+    "kernel_lw": 64,
+    "caches": {
+      "dm_512B": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_1KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_2KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "lru2_2KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_4KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      }
+    },
+    "amat_dm1kb_cyc": 6.313,
+    "amat_dm2kb_cyc": 6.313,
+    "miss_stall_dm1kb_cyc": 340.0,
+    "miss_stall_dm2kb_cyc": 340.0
+  },
+  {
+    "N": 64,
+    "array_bytes": 256,
+    "kernel_id": "V6",
+    "kernel_name": "Welford 1-Pass (Float)",
+    "precision": "float",
+    "kernel_total_ic": 1176,
+    "kernel_lw": 64,
+    "caches": {
+      "dm_512B": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_1KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_2KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "lru2_2KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      },
+      "dm_4KB": {
+        "accesses": 64,
+        "hits": 47,
+        "misses": 17,
+        "hit_rate": 73.438,
+        "miss_rate": 26.563
+      }
+    },
+    "amat_dm1kb_cyc": 6.313,
+    "amat_dm2kb_cyc": 6.313,
+    "miss_stall_dm1kb_cyc": 340.0,
+    "miss_stall_dm2kb_cyc": 340.0
+  },
+  {
+    "N": 128,
+    "array_bytes": 512,
+    "kernel_id": "V0",
+    "kernel_name": "Baseline 2-Pass",
+    "precision": "float",
+    "kernel_total_ic": 3104,
+    "kernel_lw": 256,
+    "caches": {
+      "dm_512B": {
+        "accesses": 256,
+        "hits": 221,
+        "misses": 35,
+        "hit_rate": 86.328,
+        "miss_rate": 13.672
+      },
+      "dm_1KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "dm_2KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "lru2_2KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "dm_4KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      }
+    },
+    "amat_dm1kb_cyc": 3.578,
+    "amat_dm2kb_cyc": 3.578,
+    "miss_stall_dm1kb_cyc": 660.0,
+    "miss_stall_dm2kb_cyc": 660.0
+  },
+  {
+    "N": 128,
+    "array_bytes": 512,
+    "kernel_id": "V1",
+    "kernel_name": "2-Pass + 2x Unrolled",
+    "precision": "float",
+    "kernel_total_ic": 2468,
+    "kernel_lw": 256,
+    "caches": {
+      "dm_512B": {
+        "accesses": 256,
+        "hits": 221,
+        "misses": 35,
+        "hit_rate": 86.328,
+        "miss_rate": 13.672
+      },
+      "dm_1KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "dm_2KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "lru2_2KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "dm_4KB": {
+        "accesses": 256,
+        "hits": 223,
+        "misses": 33,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      }
+    },
+    "amat_dm1kb_cyc": 3.578,
+    "amat_dm2kb_cyc": 3.578,
+    "miss_stall_dm1kb_cyc": 660.0,
+    "miss_stall_dm2kb_cyc": 660.0
+  },
+  {
+    "N": 128,
+    "array_bytes": 512,
+    "kernel_id": "V3",
+    "kernel_name": "Single-Pass 2x (Float)",
+    "precision": "float",
+    "kernel_total_ic": 1511,
+    "kernel_lw": 128,
+    "caches": {
+      "dm_512B": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_1KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_2KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "lru2_2KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_4KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      }
+    },
+    "amat_dm1kb_cyc": 6.156,
+    "amat_dm2kb_cyc": 6.156,
+    "miss_stall_dm1kb_cyc": 660.0,
+    "miss_stall_dm2kb_cyc": 660.0
+  },
+  {
+    "N": 128,
+    "array_bytes": 512,
+    "kernel_id": "V5",
+    "kernel_name": "Single-Pass 2x (Double)",
+    "precision": "double",
+    "kernel_total_ic": 1511,
+    "kernel_lw": 128,
+    "caches": {
+      "dm_512B": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_1KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_2KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "lru2_2KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_4KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      }
+    },
+    "amat_dm1kb_cyc": 6.156,
+    "amat_dm2kb_cyc": 6.156,
+    "miss_stall_dm1kb_cyc": 660.0,
+    "miss_stall_dm2kb_cyc": 660.0
+  },
+  {
+    "N": 128,
+    "array_bytes": 512,
+    "kernel_id": "V6",
+    "kernel_name": "Welford 1-Pass (Float)",
+    "precision": "float",
+    "kernel_total_ic": 2337,
+    "kernel_lw": 128,
+    "caches": {
+      "dm_512B": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_1KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_2KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "lru2_2KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      },
+      "dm_4KB": {
+        "accesses": 128,
+        "hits": 95,
+        "misses": 33,
+        "hit_rate": 74.219,
+        "miss_rate": 25.781
+      }
+    },
+    "amat_dm1kb_cyc": 6.156,
+    "amat_dm2kb_cyc": 6.156,
+    "miss_stall_dm1kb_cyc": 660.0,
+    "miss_stall_dm2kb_cyc": 660.0
+  },
+  {
+    "N": 256,
+    "array_bytes": 1024,
+    "kernel_id": "V0",
+    "kernel_name": "Baseline 2-Pass",
+    "precision": "float",
+    "kernel_total_ic": 6172,
+    "kernel_lw": 512,
+    "caches": {
+      "dm_512B": {
+        "accesses": 512,
+        "hits": 382,
+        "misses": 130,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_1KB": {
+        "accesses": 512,
+        "hits": 445,
+        "misses": 67,
+        "hit_rate": 86.914,
+        "miss_rate": 13.086
+      },
+      "dm_2KB": {
+        "accesses": 512,
+        "hits": 447,
+        "misses": 65,
+        "hit_rate": 87.305,
+        "miss_rate": 12.695
+      },
+      "lru2_2KB": {
+        "accesses": 512,
+        "hits": 447,
+        "misses": 65,
+        "hit_rate": 87.305,
+        "miss_rate": 12.695
+      },
+      "dm_4KB": {
+        "accesses": 512,
+        "hits": 447,
+        "misses": 65,
+        "hit_rate": 87.305,
+        "miss_rate": 12.695
+      }
+    },
+    "amat_dm1kb_cyc": 3.617,
+    "amat_dm2kb_cyc": 3.539,
+    "miss_stall_dm1kb_cyc": 1340.0,
+    "miss_stall_dm2kb_cyc": 1300.0
+  },
+  {
+    "N": 256,
+    "array_bytes": 1024,
+    "kernel_id": "V1",
+    "kernel_name": "2-Pass + 2x Unrolled",
+    "precision": "float",
+    "kernel_total_ic": 4896,
+    "kernel_lw": 512,
+    "caches": {
+      "dm_512B": {
+        "accesses": 512,
+        "hits": 382,
+        "misses": 130,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_1KB": {
+        "accesses": 512,
+        "hits": 445,
+        "misses": 67,
+        "hit_rate": 86.914,
+        "miss_rate": 13.086
+      },
+      "dm_2KB": {
+        "accesses": 512,
+        "hits": 447,
+        "misses": 65,
+        "hit_rate": 87.305,
+        "miss_rate": 12.695
+      },
+      "lru2_2KB": {
+        "accesses": 512,
+        "hits": 447,
+        "misses": 65,
+        "hit_rate": 87.305,
+        "miss_rate": 12.695
+      },
+      "dm_4KB": {
+        "accesses": 512,
+        "hits": 447,
+        "misses": 65,
+        "hit_rate": 87.305,
+        "miss_rate": 12.695
+      }
+    },
+    "amat_dm1kb_cyc": 3.617,
+    "amat_dm2kb_cyc": 3.539,
+    "miss_stall_dm1kb_cyc": 1340.0,
+    "miss_stall_dm2kb_cyc": 1300.0
+  },
+  {
+    "N": 256,
+    "array_bytes": 1024,
+    "kernel_id": "V3",
+    "kernel_name": "Single-Pass 2x (Float)",
+    "precision": "float",
+    "kernel_total_ic": 2979,
+    "kernel_lw": 256,
+    "caches": {
+      "dm_512B": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_1KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_2KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "lru2_2KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_4KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      }
+    },
+    "amat_dm1kb_cyc": 6.078,
+    "amat_dm2kb_cyc": 6.078,
+    "miss_stall_dm1kb_cyc": 1300.0,
+    "miss_stall_dm2kb_cyc": 1300.0
+  },
+  {
+    "N": 256,
+    "array_bytes": 1024,
+    "kernel_id": "V5",
+    "kernel_name": "Single-Pass 2x (Double)",
+    "precision": "double",
+    "kernel_total_ic": 2979,
+    "kernel_lw": 256,
+    "caches": {
+      "dm_512B": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_1KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_2KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "lru2_2KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_4KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      }
+    },
+    "amat_dm1kb_cyc": 6.078,
+    "amat_dm2kb_cyc": 6.078,
+    "miss_stall_dm1kb_cyc": 1300.0,
+    "miss_stall_dm2kb_cyc": 1300.0
+  },
+  {
+    "N": 256,
+    "array_bytes": 1024,
+    "kernel_id": "V6",
+    "kernel_name": "Welford 1-Pass (Float)",
+    "precision": "float",
+    "kernel_total_ic": 4637,
+    "kernel_lw": 256,
+    "caches": {
+      "dm_512B": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_1KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_2KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "lru2_2KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      },
+      "dm_4KB": {
+        "accesses": 256,
+        "hits": 191,
+        "misses": 65,
+        "hit_rate": 74.609,
+        "miss_rate": 25.391
+      }
+    },
+    "amat_dm1kb_cyc": 6.078,
+    "amat_dm2kb_cyc": 6.078,
+    "miss_stall_dm1kb_cyc": 1300.0,
+    "miss_stall_dm2kb_cyc": 1300.0
+  },
+  {
+    "N": 512,
+    "array_bytes": 2048,
+    "kernel_id": "V0",
+    "kernel_name": "Baseline 2-Pass",
+    "precision": "float",
+    "kernel_total_ic": 12321,
+    "kernel_lw": 1024,
+    "caches": {
+      "dm_512B": {
+        "accesses": 1024,
+        "hits": 766,
+        "misses": 258,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_1KB": {
+        "accesses": 1024,
+        "hits": 766,
+        "misses": 258,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_2KB": {
+        "accesses": 1024,
+        "hits": 893,
+        "misses": 131,
+        "hit_rate": 87.207,
+        "miss_rate": 12.793
+      },
+      "lru2_2KB": {
+        "accesses": 1024,
+        "hits": 892,
+        "misses": 132,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "dm_4KB": {
+        "accesses": 1024,
+        "hits": 895,
+        "misses": 129,
+        "hit_rate": 87.402,
+        "miss_rate": 12.598
+      }
+    },
+    "amat_dm1kb_cyc": 6.039,
+    "amat_dm2kb_cyc": 3.559,
+    "miss_stall_dm1kb_cyc": 5160.0,
+    "miss_stall_dm2kb_cyc": 2620.0
+  },
+  {
+    "N": 512,
+    "array_bytes": 2048,
+    "kernel_id": "V1",
+    "kernel_name": "2-Pass + 2x Unrolled",
+    "precision": "float",
+    "kernel_total_ic": 9765,
+    "kernel_lw": 1024,
+    "caches": {
+      "dm_512B": {
+        "accesses": 1024,
+        "hits": 766,
+        "misses": 258,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_1KB": {
+        "accesses": 1024,
+        "hits": 766,
+        "misses": 258,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_2KB": {
+        "accesses": 1024,
+        "hits": 893,
+        "misses": 131,
+        "hit_rate": 87.207,
+        "miss_rate": 12.793
+      },
+      "lru2_2KB": {
+        "accesses": 1024,
+        "hits": 892,
+        "misses": 132,
+        "hit_rate": 87.109,
+        "miss_rate": 12.891
+      },
+      "dm_4KB": {
+        "accesses": 1024,
+        "hits": 895,
+        "misses": 129,
+        "hit_rate": 87.402,
+        "miss_rate": 12.598
+      }
+    },
+    "amat_dm1kb_cyc": 6.039,
+    "amat_dm2kb_cyc": 3.559,
+    "miss_stall_dm1kb_cyc": 5160.0,
+    "miss_stall_dm2kb_cyc": 2620.0
+  },
+  {
+    "N": 512,
+    "array_bytes": 2048,
+    "kernel_id": "V3",
+    "kernel_name": "Single-Pass 2x (Float)",
+    "precision": "float",
+    "kernel_total_ic": 5928,
+    "kernel_lw": 512,
+    "caches": {
+      "dm_512B": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_1KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_2KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "lru2_2KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_4KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      }
+    },
+    "amat_dm1kb_cyc": 6.039,
+    "amat_dm2kb_cyc": 6.039,
+    "miss_stall_dm1kb_cyc": 2580.0,
+    "miss_stall_dm2kb_cyc": 2580.0
+  },
+  {
+    "N": 512,
+    "array_bytes": 2048,
+    "kernel_id": "V5",
+    "kernel_name": "Single-Pass 2x (Double)",
+    "precision": "double",
+    "kernel_total_ic": 5928,
+    "kernel_lw": 512,
+    "caches": {
+      "dm_512B": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_1KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_2KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "lru2_2KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_4KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      }
+    },
+    "amat_dm1kb_cyc": 6.039,
+    "amat_dm2kb_cyc": 6.039,
+    "miss_stall_dm1kb_cyc": 2580.0,
+    "miss_stall_dm2kb_cyc": 2580.0
+  },
+  {
+    "N": 512,
+    "array_bytes": 2048,
+    "kernel_id": "V6",
+    "kernel_name": "Welford 1-Pass (Float)",
+    "precision": "float",
+    "kernel_total_ic": 9250,
+    "kernel_lw": 512,
+    "caches": {
+      "dm_512B": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_1KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_2KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "lru2_2KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      },
+      "dm_4KB": {
+        "accesses": 512,
+        "hits": 383,
+        "misses": 129,
+        "hit_rate": 74.805,
+        "miss_rate": 25.195
+      }
+    },
+    "amat_dm1kb_cyc": 6.039,
+    "amat_dm2kb_cyc": 6.039,
+    "miss_stall_dm1kb_cyc": 2580.0,
+    "miss_stall_dm2kb_cyc": 2580.0
+  },
+  {
+    "N": 1024,
+    "array_bytes": 4096,
+    "kernel_id": "V0",
+    "kernel_name": "Baseline 2-Pass",
+    "precision": "float",
+    "kernel_total_ic": 24604,
+    "kernel_lw": 2048,
+    "caches": {
+      "dm_512B": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_1KB": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_2KB": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "lru2_2KB": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_4KB": {
+        "accesses": 2048,
+        "hits": 1789,
+        "misses": 259,
+        "hit_rate": 87.354,
+        "miss_rate": 12.646
+      }
+    },
+    "amat_dm1kb_cyc": 6.02,
+    "amat_dm2kb_cyc": 6.02,
+    "miss_stall_dm1kb_cyc": 10280.0,
+    "miss_stall_dm2kb_cyc": 10280.0
+  },
+  {
+    "N": 1024,
+    "array_bytes": 4096,
+    "kernel_id": "V1",
+    "kernel_name": "2-Pass + 2x Unrolled",
+    "precision": "float",
+    "kernel_total_ic": 19488,
+    "kernel_lw": 2048,
+    "caches": {
+      "dm_512B": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_1KB": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_2KB": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "lru2_2KB": {
+        "accesses": 2048,
+        "hits": 1534,
+        "misses": 514,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_4KB": {
+        "accesses": 2048,
+        "hits": 1789,
+        "misses": 259,
+        "hit_rate": 87.354,
+        "miss_rate": 12.646
+      }
+    },
+    "amat_dm1kb_cyc": 6.02,
+    "amat_dm2kb_cyc": 6.02,
+    "miss_stall_dm1kb_cyc": 10280.0,
+    "miss_stall_dm2kb_cyc": 10280.0
+  },
+  {
+    "N": 1024,
+    "array_bytes": 4096,
+    "kernel_id": "V3",
+    "kernel_name": "Single-Pass 2x (Float)",
+    "precision": "float",
+    "kernel_total_ic": 11811,
+    "kernel_lw": 1024,
+    "caches": {
+      "dm_512B": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_1KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_2KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "lru2_2KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_4KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      }
+    },
+    "amat_dm1kb_cyc": 6.02,
+    "amat_dm2kb_cyc": 6.02,
+    "miss_stall_dm1kb_cyc": 5140.0,
+    "miss_stall_dm2kb_cyc": 5140.0
+  },
+  {
+    "N": 1024,
+    "array_bytes": 4096,
+    "kernel_id": "V5",
+    "kernel_name": "Single-Pass 2x (Double)",
+    "precision": "double",
+    "kernel_total_ic": 11811,
+    "kernel_lw": 1024,
+    "caches": {
+      "dm_512B": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_1KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_2KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "lru2_2KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_4KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      }
+    },
+    "amat_dm1kb_cyc": 6.02,
+    "amat_dm2kb_cyc": 6.02,
+    "miss_stall_dm1kb_cyc": 5140.0,
+    "miss_stall_dm2kb_cyc": 5140.0
+  },
+  {
+    "N": 1024,
+    "array_bytes": 4096,
+    "kernel_id": "V6",
+    "kernel_name": "Welford 1-Pass (Float)",
+    "precision": "float",
+    "kernel_total_ic": 18461,
+    "kernel_lw": 1024,
+    "caches": {
+      "dm_512B": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_1KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_2KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "lru2_2KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      },
+      "dm_4KB": {
+        "accesses": 1024,
+        "hits": 767,
+        "misses": 257,
+        "hit_rate": 74.902,
+        "miss_rate": 25.098
+      }
+    },
+    "amat_dm1kb_cyc": 6.02,
+    "amat_dm2kb_cyc": 6.02,
+    "miss_stall_dm1kb_cyc": 5140.0,
+    "miss_stall_dm2kb_cyc": 5140.0
+  },
+  {
+    "N": 2048,
+    "array_bytes": 8192,
+    "kernel_id": "V0",
+    "kernel_name": "Baseline 2-Pass",
+    "precision": "float",
+    "kernel_total_ic": 49180,
+    "kernel_lw": 4096,
+    "caches": {
+      "dm_512B": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_1KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_2KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "lru2_2KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_4KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      }
+    },
+    "amat_dm1kb_cyc": 6.01,
+    "amat_dm2kb_cyc": 6.01,
+    "miss_stall_dm1kb_cyc": 20520.0,
+    "miss_stall_dm2kb_cyc": 20520.0
+  },
+  {
+    "N": 2048,
+    "array_bytes": 8192,
+    "kernel_id": "V1",
+    "kernel_name": "2-Pass + 2x Unrolled",
+    "precision": "float",
+    "kernel_total_ic": 38944,
+    "kernel_lw": 4096,
+    "caches": {
+      "dm_512B": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_1KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_2KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "lru2_2KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_4KB": {
+        "accesses": 4096,
+        "hits": 3070,
+        "misses": 1026,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      }
+    },
+    "amat_dm1kb_cyc": 6.01,
+    "amat_dm2kb_cyc": 6.01,
+    "miss_stall_dm1kb_cyc": 20520.0,
+    "miss_stall_dm2kb_cyc": 20520.0
+  },
+  {
+    "N": 2048,
+    "array_bytes": 8192,
+    "kernel_id": "V3",
+    "kernel_name": "Single-Pass 2x (Float)",
+    "precision": "float",
+    "kernel_total_ic": 23587,
+    "kernel_lw": 2048,
+    "caches": {
+      "dm_512B": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_1KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_2KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "lru2_2KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_4KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      }
+    },
+    "amat_dm1kb_cyc": 6.01,
+    "amat_dm2kb_cyc": 6.01,
+    "miss_stall_dm1kb_cyc": 10260.0,
+    "miss_stall_dm2kb_cyc": 10260.0
+  },
+  {
+    "N": 2048,
+    "array_bytes": 8192,
+    "kernel_id": "V5",
+    "kernel_name": "Single-Pass 2x (Double)",
+    "precision": "double",
+    "kernel_total_ic": 23587,
+    "kernel_lw": 2048,
+    "caches": {
+      "dm_512B": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_1KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_2KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "lru2_2KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_4KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      }
+    },
+    "amat_dm1kb_cyc": 6.01,
+    "amat_dm2kb_cyc": 6.01,
+    "miss_stall_dm1kb_cyc": 10260.0,
+    "miss_stall_dm2kb_cyc": 10260.0
+  },
+  {
+    "N": 2048,
+    "array_bytes": 8192,
+    "kernel_id": "V6",
+    "kernel_name": "Welford 1-Pass (Float)",
+    "precision": "float",
+    "kernel_total_ic": 36893,
+    "kernel_lw": 2048,
+    "caches": {
+      "dm_512B": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_1KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_2KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "lru2_2KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      },
+      "dm_4KB": {
+        "accesses": 2048,
+        "hits": 1535,
+        "misses": 513,
+        "hit_rate": 74.951,
+        "miss_rate": 25.049
+      }
+    },
+    "amat_dm1kb_cyc": 6.01,
+    "amat_dm2kb_cyc": 6.01,
+    "miss_stall_dm1kb_cyc": 10260.0,
+    "miss_stall_dm2kb_cyc": 10260.0
+  }
+]
