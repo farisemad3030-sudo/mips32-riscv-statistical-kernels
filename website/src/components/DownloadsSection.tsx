@@ -3,12 +3,13 @@ import { Check, Copy, Download, ExternalLink, FileSpreadsheet, FileText, Film, P
 
 const VIDEO_CHAPTERS = [
   { label: "0:00 Overview", time: 0 },
-  { label: "0:14 QtSPIM Menu", time: 14 },
-  { label: "0:26 All 7 Kernels", time: 26 },
-  { label: "0:56 MARS & Pipeline", time: 56 },
-  { label: "1:14 QtSPIM Cancellation", time: 74 },
-  { label: "1:48 L1D & RISC-V", time: 108 },
-  { label: "2:08 Deliverables", time: 128 },
+  { label: "0:12 Live QtSPIM (V0–V6)", time: 12 },
+  { label: "0:34 Ablation & Scaling", time: 34 },
+  { label: "0:48 MARS & Scoreboard", time: 48 },
+  { label: "1:06 Live Cancellation", time: 66 },
+  { label: "1:28 Stability & Pareto", time: 88 },
+  { label: "1:42 L1D & RISC-V", time: 102 },
+  { label: "2:02 Deliverables", time: 122 },
 ];
 
 const BIBTEX = `@misc{emad2026mipsriscv,
@@ -53,7 +54,7 @@ const DOWNLOAD_ITEMS = [
   {
     name: "Experiment Recording Video (1080p MP4)",
     file: "downloads/ECE342_Experiment_Recording.mp4",
-    meta: "MP4 · 2m 32s live QtSPIM, MARS & RARS recording",
+    meta: "MP4 · 2m 24s live QtSPIM 9.1.24, MARS 4.5 & RARS 1.6 recording",
     kind: "video",
   },
   {
@@ -107,7 +108,7 @@ export function DownloadsSection() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
             <span className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
               <Film className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden="true" />
-              <span>ECE342_Experiment_Recording.mp4 (1920×1080 · 2:32 · Live QtSPIM, MARS 4.5 &amp; RARS 1.6)</span>
+              <span>ECE342_Experiment_Recording.mp4 (1920×1080 · 2:24 · Live QtSPIM 9.1.24, MARS 4.5 &amp; RARS 1.6)</span>
             </span>
             <a
               href="downloads/ECE342_Experiment_Recording.mp4"

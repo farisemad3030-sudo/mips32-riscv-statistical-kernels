@@ -19,6 +19,7 @@ Saves verifiable JSON datasets:
 import concurrent.futures
 import json
 import math
+import os
 import random
 import re
 import shutil
@@ -97,8 +98,16 @@ def parse_outputs(stdout: str) -> dict:
     return out
 
 
+def ensure_java_profiler() -> None:
+    src = SCRIPTS_DIR / "MarsProfiler.java"
+    cls = SCRIPTS_DIR / "MarsProfiler.class"
+    if not cls.exists() or cls.stat().st_mtime < src.stat().st_mtime:
+        subprocess.run(["javac", "-cp", str(MARS_JAR), str(src)], check=True)
+
+
 def run_single_pair(asm_path: Path) -> tuple[dict, dict, dict]:
-    mars_cmd = ["java", "-cp", f"{MARS_JAR}:{SCRIPTS_DIR}", "MarsProfiler", str(asm_path)]
+    cp = f"{MARS_JAR}{os.pathsep}{SCRIPTS_DIR}"
+    mars_cmd = ["java", "-cp", cp, "MarsProfiler", str(asm_path)]
     spim_cmd = ([SPIM_BIN, "-exception_file", SPIM_EXC, "-file", str(asm_path)]
                 if SPIM_EXC else [SPIM_BIN, "-file", str(asm_path)])
     pm = subprocess.run(mars_cmd, capture_output=True, text=True, check=True)
@@ -177,6 +186,7 @@ def compute_timing_models(kstats: dict, precision: str) -> dict:
 
 def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_java_profiler()
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)

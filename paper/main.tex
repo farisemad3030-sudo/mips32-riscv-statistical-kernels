@@ -46,8 +46,8 @@
 Faris Emad (241002282), Omar Mohsen Ahmed (241001862),\\
 Omar Khaled (241001323), and Moaz Saber (241001863)
 }
-\IEEEauthorblockA{Department of Computer Engineering --- ECE 342: Computer Organization (Fall 2026)\\
-Instructor: Dr. Zainab Hassan Hassan}
+\IEEEauthorblockA{Department of Computer Engineering, Nile University --- ECE 342: Computer Organization (Fall 2026)\\
+Instructor: Dr. Zainab Hassan Hassan \textperiodcentered\ TA: Salma Alaa Mostafa}
 }
 
 \maketitle
@@ -90,7 +90,7 @@ In numerical analysis, Chan et al.~\cite{chan1983algorithms} showed that one-pas
 \subsection{Experimental Platform and Exact Instrumentation}
 All seven standalone kernels and the interactive driver use standard MIPS32 instructions supported identically by SPIM/QtSPIM and MARS~4.5. Rather than embedding manual counter increments inside loops---which miss pseudo-instruction expansions (e.g., \texttt{bge} expanding to \texttt{slt}+\texttt{beq}) and distort counts---or measuring interactive I/O syscalls, every standalone kernel isolates its pure computation between global labels \texttt{kernel\_start} and \texttt{kernel\_end}.
 
-We developed \texttt{MarsProfiler.java} directly on \texttt{Mars4\_5.jar}'s \texttt{Memory} observer API, matching \texttt{Mars4\_5.jar nc ic} to the exact instruction while fixing MARS's built-in \texttt{InstructionStatistics} tool (5-bit \texttt{funct} mask and COP1-to-``Other'' bug), running a trace-driven 5-stage + COP1 scoreboard pipeline simulator on every executed instruction/PC, and simulating five L1 data-cache geometries (512~B--4~KB DM and 2~KB 2-way LRU, 16-byte blocks) on exact \texttt{lw} traces inside \texttt{kernel\_start..kernel\_end}. For cross-ISA validation, \texttt{RarsProfiler.java} applies the identical text-fetch and 5-geometry L1D cache observers to RARS~1.6 (\texttt{RV32IMFD}). Every MIPS configuration in Experiments~1--3 was verified in both MARS~4.5 and SPIM~8.0 against 64-bit Python ground truth.
+We developed \texttt{MarsProfiler.java} directly on \texttt{Mars4\_5.jar}'s \texttt{Memory} observer API, matching \texttt{Mars4\_5.jar nc ic} to the exact instruction while fixing MARS's built-in \texttt{InstructionStatistics} tool (5-bit \texttt{funct} mask and COP1-to-``Other'' bug), running a trace-driven 5-stage + COP1 scoreboard pipeline simulator on every executed instruction/PC, and simulating five L1 data-cache geometries (512~B--4~KB DM and 2~KB 2-way LRU, 16-byte blocks) on exact \texttt{lw} traces inside \texttt{kernel\_start..kernel\_end}. For cross-ISA validation, \texttt{RarsProfiler.java} applies the identical text-fetch and 5-geometry L1D cache observers to RARS~1.6 (\texttt{RV32IMFD}). Every MIPS configuration in Experiments~1--3 was verified in both MARS~4.5 and SPIM~8.0 against 64-bit Python ground truth. All kernels, profilers, and datasets are archived at \url{https://github.com/farisemad3030-sudo/mips32-riscv-statistical-kernels}.
 
 \subsection{Seven-Variant Kernel Design (V0--V6)}
 To avoid strawman baselines, all seven kernels include an identical \texttt{blez \$s0, kernel\_end} guard for $N \le 0$, initialize $\mathrm{Min}=\texttt{0x7FFFFFFF}$ and $\mathrm{Max}=\texttt{0x80000000}$ in registers, and use single-branch skip idioms (\texttt{bge}/\texttt{ble}). Table~\ref{tab:kernels} summarizes V0--V6, and Fig.~\ref{fig:arch} diagrams the transformation from V0 to V3/V5.

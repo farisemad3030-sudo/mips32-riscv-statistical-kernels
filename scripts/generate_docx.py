@@ -167,7 +167,7 @@ def build_docx(members=None):
                 "id": "241001863",
                 "role": "Visualization, Literature & Paper Editing",
                 "contribution": "25%",
-                "files": "scripts/generate_figures.py, figures/*, paper/*, docs/*, README.md, website/",
+                "files": "scripts/generate_figures.py, figures/*, paper/*, README.md, docs/* & website/ (GitHub)",
                 "tasks": [
                     "Conducted the literature review across 16 IEEE/ACM/RISC-V/numerical-analysis sources and compiled the BibTeX database.",
                     "Generated all 6 publication-grade vector figures (architecture, scaling, instruction mix, Pareto trade-off, stability, and L1 cache + RISC-V).",
@@ -196,7 +196,7 @@ def build_docx(members=None):
     title_p = doc.add_paragraph()
     title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     title_p.paragraph_format.space_after = Pt(2)
-    r1 = title_p.add_run("ECE 342 — COMPUTER ORGANIZATION (FALL 2026)\n")
+    r1 = title_p.add_run("NILE UNIVERSITY — ECE 342: COMPUTER ORGANIZATION (FALL 2026)\n")
     r1.font.name = "Calibri"
     r1.font.size = Pt(11)
     r1.font.bold = True
@@ -213,7 +213,7 @@ def build_docx(members=None):
     sub_p.paragraph_format.space_after = Pt(8)
     r3 = sub_p.add_run(
         "Project Title: Software Optimization and Dynamic Instruction Profiling for MIPS32 Statistical Kernels\n"
-        "Instructor: Dr. Zainab Hassan Hassan  |  Department of Computer Engineering  |  Submission Date: December 2026"
+        "Instructor: Dr. Zainab Hassan Hassan  |  TA: Salma Alaa Mostafa  |  Submission Date: December 23, 2026"
     )
     r3.font.name = "Calibri"
     r3.font.size = Pt(10)

@@ -14,6 +14,7 @@ Outputs:
 import concurrent.futures
 import json
 import math
+import os
 import random
 import re
 import subprocess
@@ -82,8 +83,16 @@ def parse_outputs(stdout: str) -> dict:
     return out
 
 
+def ensure_java_profilers() -> None:
+    for name, jar in (("MarsProfiler", MARS_JAR), ("RarsProfiler", RARS_JAR)):
+        src = SCRIPTS_DIR / f"{name}.java"
+        cls = SCRIPTS_DIR / f"{name}.class"
+        if not cls.exists() or cls.stat().st_mtime < src.stat().st_mtime:
+            subprocess.run(["javac", "-cp", str(jar), str(src)], check=True)
+
+
 def run_mars_cache(asm_path: Path) -> tuple[dict, dict]:
-    cmd = ["java", "-cp", f"{MARS_JAR}:{SCRIPTS_DIR}", "MarsProfiler", str(asm_path), "2000000"]
+    cmd = ["java", "-cp", f"{MARS_JAR}{os.pathsep}{SCRIPTS_DIR}", "MarsProfiler", str(asm_path), "2000000"]
     p = subprocess.run(cmd, capture_output=True, text=True, check=True)
     out = parse_outputs(p.stdout)
     prof = None
@@ -97,7 +106,7 @@ def run_mars_cache(asm_path: Path) -> tuple[dict, dict]:
 
 
 def run_rars_prof(src_path: Path) -> tuple[dict, dict]:
-    cmd = ["java", "-cp", f"{RARS_JAR}:{SCRIPTS_DIR}", "RarsProfiler", str(src_path), "2000000"]
+    cmd = ["java", "-cp", f"{RARS_JAR}{os.pathsep}{SCRIPTS_DIR}", "RarsProfiler", str(src_path), "2000000"]
     p = subprocess.run(cmd, capture_output=True, text=True, check=True)
     out = parse_outputs(p.stdout)
     prof = None
@@ -112,6 +121,7 @@ def run_rars_prof(src_path: Path) -> tuple[dict, dict]:
 
 def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    ensure_java_profilers()
     mips_bench = json.loads((RESULTS_DIR / "benchmark_data.json").read_text())
     mips_map = {(r["kernel_id"], r["N"]): r["kernel"] for r in mips_bench}
 
