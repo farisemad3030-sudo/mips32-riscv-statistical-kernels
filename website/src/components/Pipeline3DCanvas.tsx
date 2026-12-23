@@ -49,12 +49,10 @@ export default function Pipeline3DCanvas({
     const root = new THREE.Group();
     scene.add(root);
 
-    // Subtle ground grid
     const grid = new THREE.GridHelper(12, 16, "#1e293b", "#0f172a");
     grid.position.y = -1.1;
     root.add(grid);
 
-    // 5 Pipeline Stage Blocks (IF, ID, EX+COP1, MEM+L1D, WB)
     const stageColors = ["#38bdf8", "#38bdf8", "#2dd4bf", "#2dd4bf", "#22c55e"];
     const stageMeshes: THREE.Mesh[] = [];
     const xs = [-3.2, -1.6, 0.0, 1.6, 3.2];
@@ -83,14 +81,12 @@ export default function Pipeline3DCanvas({
       stageMeshes.push(mesh);
     });
 
-    // Inter-stage data bus rails
     const railGeo = new THREE.BoxGeometry(6.8, 0.05, 0.08);
     const railMat = new THREE.MeshBasicMaterial({ color: "#1e293b" });
     const rail = new THREE.Mesh(railGeo, railMat);
     rail.position.set(0, 0.05, 0.65);
     root.add(rail);
 
-    // Floating COP1 + L1D cache side blocks behind EX & MEM
     const copGeo = new THREE.BoxGeometry(1.15, 0.55, 0.75);
     const copMat = new THREE.MeshStandardMaterial({
       color: "#111b30",
@@ -109,7 +105,6 @@ export default function Pipeline3DCanvas({
     l1Unit.add(new THREE.LineSegments(new THREE.EdgesGeometry(copGeo), new THREE.LineBasicMaterial({ color: "#38bdf8" })));
     root.add(l1Unit);
 
-    // Instruction flow packets traveling along datapath
     const packets: THREE.Mesh[] = [];
     const pktGeo = new THREE.SphereGeometry(0.11, 16, 16);
     for (let i = 0; i < 4; i++) {

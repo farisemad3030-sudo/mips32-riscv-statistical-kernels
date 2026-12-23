@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""
-Generates custom animated GitHub README SVG visuals (Dark + Light mode pairs)
-and an optimized animated GIF fallback from verified project datasets.
-Uses unique per-file SVG gradient/marker IDs to prevent DOM ID collisions.
-"""
-
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -13,7 +7,6 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "docs" / "assets"
 RESULTS = ROOT / "results"
 ASSETS.mkdir(parents=True, exist_ok=True)
-
 
 def theme_tokens(dark: bool) -> dict:
     if dark:
@@ -45,7 +38,6 @@ def theme_tokens(dark: bool) -> dict:
         "error": "#DC2626",
         "amber": "#D97706",
     }
-
 
 def make_hero_svg(dark: bool) -> str:
     t = theme_tokens(dark)
@@ -175,7 +167,6 @@ def make_hero_svg(dark: bool) -> str:
 </svg>
 """
 
-
 def make_pipeline_svg(dark: bool) -> str:
     t = theme_tokens(dark)
     pid = "dark" if dark else "light"
@@ -253,7 +244,6 @@ def make_pipeline_svg(dark: bool) -> str:
 </svg>
 """
 
-
 def make_cancellation_svg(dark: bool) -> str:
     t = theme_tokens(dark)
     pid = "dark" if dark else "light"
@@ -298,7 +288,6 @@ def make_cancellation_svg(dark: bool) -> str:
 </svg>
 """
 
-
 def make_cancellation_gif() -> None:
     """Create compact 4-frame animated GIF comparing recorded M=100k results."""
     stab = json.loads((RESULTS / "stability_data.json").read_text())
@@ -335,7 +324,7 @@ def make_cancellation_gif() -> None:
             else:
                 note = "Exact 0.000% & 2.44x vs V6"
             d.text((x0 + 14, 210), note, fill=(148, 163, 184), font=font)
-            # Progress bar
+
             bar_w = int(230 * (step + 1) / len(offsets_preview))
             d.rectangle([x0 + 14, 252, x0 + 244, 262], fill=(30, 41, 59))
             d.rectangle([x0 + 14, 252, x0 + 14 + bar_w, 262], fill=col)
@@ -346,7 +335,6 @@ def make_cancellation_gif() -> None:
     frames[0].save(out_gif, save_all=True, append_images=frames[1:], duration=1400, loop=0, optimize=True)
     print(f"Saved {out_gif} ({out_gif.stat().st_size // 1024} KB)")
 
-
 def main():
     (ASSETS / "hero-dark.svg").write_text(make_hero_svg(True))
     (ASSETS / "hero-light.svg").write_text(make_hero_svg(False))
@@ -356,7 +344,6 @@ def main():
     (ASSETS / "cancellation-light.svg").write_text(make_cancellation_svg(False))
     make_cancellation_gif()
     print("Generated README assets in docs/assets/.")
-
 
 if __name__ == "__main__":
     main()

@@ -1,21 +1,4 @@
 #!/usr/bin/env python3
-"""
-Automated MIPS32 Statistical Kernel Benchmark & Profiling Suite (V0-V6)
-ECE 342 Computer Organization - Fall 2026
-
-Runs all 7 MIPS32 kernels (V0-V6) through BOTH:
-  1. MARS 4.5 (via MarsProfiler.java) for exact dynamic basic instruction counts,
-     functional-unit mix (ALU, Memory, Branch, Jump, COP1 FP), per-opcode counts,
-     and static code footprint between kernel_start and kernel_end.
-  2. SPIM 8.0 (QtSPIM engine) for cross-simulator numerical verification against
-     exact 64-bit Python ground truth on EVERY configuration.
-
-Saves verifiable JSON datasets:
-  - results/benchmark_data.json    (70 scaling runs: N = 5..100 x V0..V6)
-  - results/distribution_data.json (Ascending, Descending, and 5-seed Random at N=50)
-  - results/stability_data.json    (98 stability runs: 14 offsets x V0..V6)
-"""
-
 import concurrent.futures
 import json
 import math
@@ -51,7 +34,6 @@ SCALING_SIZES = [5, 10, 15, 20, 25, 30, 40, 50, 75, 100]
 RANDOM_SEEDS = [42, 43, 44, 45, 46]
 STABILITY_OFFSETS = [0, 10, 100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000]
 
-
 def make_dataset(n: int, mode: str = "standard", seed: int = 42) -> list[int]:
     if mode == "standard":
         if n == 5:
@@ -68,7 +50,6 @@ def make_dataset(n: int, mode: str = "standard", seed: int = 42) -> list[int]:
     else:
         raise ValueError(f"Unknown dataset mode: {mode}")
 
-
 def exact_stats(arr: list[int]) -> dict:
     n = len(arr)
     s = sum(arr)
@@ -76,7 +57,6 @@ def exact_stats(arr: list[int]) -> dict:
     var = sum((x - mean) ** 2 for x in arr) / n
     std = math.sqrt(var)
     return {"sum": float(s), "avg": mean, "min": min(arr), "max": max(arr), "var": var, "std": std}
-
 
 def patch_asm(src_path: Path, arr: list[int], out_path: Path) -> None:
     text = src_path.read_text()
@@ -87,7 +67,6 @@ def patch_asm(src_path: Path, arr: list[int], out_path: Path) -> None:
     text = re.sub(r"^array:\s+\.word\s+.*$", arr_decl, text, flags=re.MULTILINE)
     out_path.write_text(text)
 
-
 def parse_outputs(stdout: str) -> dict:
     out = {}
     for key in ("SUM", "AVG", "MIN", "MAX", "VAR", "STD"):
@@ -97,13 +76,11 @@ def parse_outputs(stdout: str) -> dict:
             out[key.lower()] = int(val) if key in ("MIN", "MAX") else float(val)
     return out
 
-
 def ensure_java_profiler() -> None:
     src = SCRIPTS_DIR / "MarsProfiler.java"
     cls = SCRIPTS_DIR / "MarsProfiler.class"
     if not cls.exists() or cls.stat().st_mtime < src.stat().st_mtime:
         subprocess.run(["javac", "-cp", str(MARS_JAR), str(src)], check=True)
-
 
 def run_single_pair(asm_path: Path) -> tuple[dict, dict, dict]:
     cp = f"{MARS_JAR}{os.pathsep}{SCRIPTS_DIR}"
@@ -123,7 +100,6 @@ def run_single_pair(asm_path: Path) -> tuple[dict, dict, dict]:
         raise RuntimeError(f"No PROFILE_JSON from MarsProfiler:\n{pm.stderr}")
     return mars_out, spim_out, prof
 
-
 def extract_fp_ops(mn: dict) -> dict:
     fp_add_sub = (
         mn.get("add.s", 0) + mn.get("sub.s", 0) + mn.get("cvt.s.w", 0)
@@ -134,15 +110,12 @@ def extract_fp_ops(mn: dict) -> dict:
     fp_sqrt = mn.get("sqrt.s", 0) + mn.get("sqrt.d", 0)
     return {"fp_add_sub": fp_add_sub, "fp_mul": fp_mul, "fp_div": fp_div, "fp_sqrt": fp_sqrt}
 
-
 def compute_timing_models(kstats: dict, precision: str) -> dict:
     total = kstats["total"]
     fp_ops = extract_fp_ops(kstats["mnemonics"])
 
-    # Normalized single-cycle lw-bound model (T_clk = 600 ps, idealized unit-cycle COP1)
     single_cycle_ns = (total * 600.0) / 1000.0
 
-    # Ideal variable-clock time (per class: ALU=400, Mem=600, Br=350, Jump=200, FP=500 ps)
     ideal_ps = (
         kstats["alu"] * 400.0
         + kstats["memory"] * 600.0
@@ -153,7 +126,6 @@ def compute_timing_models(kstats: dict, precision: str) -> dict:
     ideal_ns = ideal_ps / 1000.0
     clock_waste_pct = ((single_cycle_ns - ideal_ns) / single_cycle_ns * 100.0) if single_cycle_ns > 0 else 0.0
 
-    # Additive 5-stage + multi-cycle COP1 pipelined cycles model
     branch_pen = kstats["branch"] * 0.50
     mem_pen = kstats["memory"] * 0.25
     if precision == "double":
@@ -183,7 +155,6 @@ def compute_timing_models(kstats: dict, precision: str) -> dict:
         **fp_ops,
     }
 
-
 def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     ensure_java_profiler()
@@ -192,7 +163,6 @@ def main():
         tmp = Path(tmpdir)
         jobs = []
 
-        # Queue Exp 1: Scaling (70 configs)
         exp1_meta = []
         for n in SCALING_SIZES:
             arr = make_dataset(n, "standard")
@@ -204,7 +174,6 @@ def main():
                 exp1_meta.append((n, kinfo, truth, asm_tmp))
                 jobs.append(("exp1", len(exp1_meta) - 1, asm_tmp))
 
-        # Queue Exp 2: Input ordering at N=50 (Ascending, Descending, 5 Random seeds = 49 configs)
         exp2_meta = []
         dist_configs = [("ascending", 0), ("descending", 0)] + [("random", s) for s in RANDOM_SEEDS]
         for dmode, seed in dist_configs:
@@ -217,7 +186,6 @@ def main():
                 exp2_meta.append((dmode, seed, kinfo, truth, asm_tmp))
                 jobs.append(("exp2", len(exp2_meta) - 1, asm_tmp))
 
-        # Queue Exp 3: Numerical stability at N=20 (14 offsets x 7 kernels = 98 configs)
         exp3_meta = []
         base_deviations = [-20, -18, -16, -14, -12, -10, -8, -6, -4, -2,
                             2,   4,   6,   8,  10,  12, 14, 16, 18, 20]
@@ -239,7 +207,6 @@ def main():
                 key = fut_to_key[fut]
                 results_map[key] = fut.result()
 
-        # Process Exp 1
         print("\n=== Experiment 1: Scaling Sweep (N = 5..100, V0..V6) ===")
         scaling_records = []
         v0_by_n = {}
@@ -295,7 +262,6 @@ def main():
             row_n = [r for r in scaling_records if r["N"] == n]
             print(f"  N={n:3d} | " + " | ".join(f"{r['kernel_id']}:{r['kernel']['total']:4d}" for r in row_n))
 
-        # Process Exp 2 (aggregate 5 random seeds + keep individual runs)
         print("\n=== Experiment 2: Input Ordering Sensitivity (N = 50, 5 Random Seeds + SPIM Verified) ===")
         raw_dist = []
         for idx, (dmode, seed, kinfo, truth, _) in enumerate(exp2_meta):
@@ -304,7 +270,7 @@ def main():
             assert mars_out["min"] == spim_out["min"] == truth["min"]
             assert mars_out["max"] == spim_out["max"] == truth["max"]
             ks = prof["kernel"]
-            # Exact min/max conditional move count: subtract the single `move $t0, $s1` pointer init in V2-V6
+
             exact_mm_moves = ks["mnemonics"].get("addu", 0) - (1 if has_ptr_move else 0)
             raw_dist.append({
                 "distribution": dmode,
@@ -322,7 +288,6 @@ def main():
                 "verified_spim": True,
             })
 
-        # Build clean aggregated summary (Ascending, Descending, Random Mean +/- SD over 5 seeds)
         dist_summary = []
         for dmode in ("ascending", "descending", "random"):
             v0_mean = None
@@ -361,7 +326,6 @@ def main():
                 )
             )
 
-        # Process Exp 3
         print("\n=== Experiment 3: Numerical Stability Stress Test (N = 20, V0..V6) ===")
         stability_records = []
         for idx, (offset, kinfo, truth, _) in enumerate(exp3_meta):
@@ -400,7 +364,6 @@ def main():
     (RESULTS_DIR / "distribution_data.json").write_text(json.dumps({"summary": dist_summary, "raw_runs": raw_dist}, indent=2))
     (RESULTS_DIR / "stability_data.json").write_text(json.dumps(stability_records, indent=2))
     print(f"\nSaved ALL {len(jobs)} MARS+SPIM verified configurations ({len(jobs)*2} simulator runs) to results/*.json!")
-
 
 if __name__ == "__main__":
     main()

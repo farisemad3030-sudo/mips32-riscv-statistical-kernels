@@ -4,12 +4,12 @@ import { Check, Copy, Download, ExternalLink, FileSpreadsheet, FileText, Film, P
 const VIDEO_CHAPTERS = [
   { label: "0:00 Overview", time: 0 },
   { label: "0:12 Live QtSPIM (V0–V6)", time: 12 },
-  { label: "0:34 Ablation & Scaling", time: 34 },
-  { label: "0:48 MARS & Scoreboard", time: 48 },
-  { label: "1:06 Live Cancellation", time: 66 },
-  { label: "1:28 Stability & Pareto", time: 88 },
-  { label: "1:42 L1D & RISC-V", time: 102 },
-  { label: "2:02 Deliverables", time: 122 },
+  { label: "0:31 Ablation & Scaling", time: 31 },
+  { label: "1:05 MARS & Scoreboard", time: 65 },
+  { label: "1:33 Live Cancellation", time: 93 },
+  { label: "1:53 Stability & Pareto", time: 113 },
+  { label: "2:16 L1D & RISC-V", time: 136 },
+  { label: "2:47 Deliverables", time: 167 },
 ];
 
 const BIBTEX = `@misc{emad2026mipsriscv,
@@ -54,7 +54,7 @@ const DOWNLOAD_ITEMS = [
   {
     name: "Experiment Recording Video (1080p MP4)",
     file: "downloads/ECE342_Experiment_Recording.mp4",
-    meta: "MP4 · 2m 24s live QtSPIM 9.1.24, MARS 4.5 & RARS 1.6 recording",
+    meta: "MP4 · 2m 55s narrated live QtSPIM 9.1.24, MARS 4.5 & RARS 1.6 recording",
     kind: "video",
   },
   {
@@ -103,12 +103,12 @@ export function DownloadsSection() {
           </h2>
         </div>
 
-        {/* Full-Width 1080p Experiment Recording Video Player */}
+        {}
         <div id="experiment-video" className="panel-surface mt-8 overflow-hidden rounded-2xl">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
             <span className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--text-primary)]">
               <Film className="h-4 w-4 text-[var(--accent-secondary)]" aria-hidden="true" />
-              <span>ECE342_Experiment_Recording.mp4 (1920×1080 · 2:24 · Live QtSPIM 9.1.24, MARS 4.5 &amp; RARS 1.6)</span>
+              <span>ECE342_Experiment_Recording.mp4 (1920×1080 · 2:55 · Narrated Live QtSPIM 9.1.24, MARS 4.5 &amp; RARS 1.6)</span>
             </span>
             <a
               href="downloads/ECE342_Experiment_Recording.mp4"
@@ -116,7 +116,7 @@ export function DownloadsSection() {
               className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--accent-primary)] hover:underline"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Download MP4 (16 MB)</span>
+              <span>Download MP4 (17 MB)</span>
             </a>
           </div>
           <div className="bg-[#070B14]">

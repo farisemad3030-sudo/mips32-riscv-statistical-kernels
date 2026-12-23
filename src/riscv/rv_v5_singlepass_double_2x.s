@@ -1,7 +1,5 @@
-# ==============================================================================
-# RISC-V RV32FD KERNEL V5: Single-Pass + 2x Unrolled (IEEE-754 Double)
-# SIMULATOR: RARS 1.6 (RV32FD)
-# ==============================================================================
+# RV-V5: Single-pass 2x unrolled statistical kernel (RISC-V RV32FD, double)
+# Unfused 64-bit IEEE-754 double port of MIPS32 V5 using direct fcvt.d.w.
 
 .data
 N:          .word 5
@@ -28,9 +26,9 @@ kernel_start:
     blez    s0, kernel_end
     li      s3, 0x7fffffff
     lui     s4, 0x80000
-    fcvt.d.w f2, zero               # Sum (double)
-    fmv.d   f10, f2                 # SumSq (double)
-    fmv.d   f14, f2                 # 0.0 (double)
+    fcvt.d.w f2, zero  # Sum (double)
+    fmv.d   f10, f2  # SumSq (double)
+    fmv.d   f14, f2
 
     mv      t0, s1
     andi    t5, s0, 1
@@ -38,7 +36,7 @@ kernel_start:
     slli    t6, t6, 2
     add     t1, s1, t6
 
-rv5_loop:
+rv5_loop:                       # 2x interleaved 64-bit double loop
     beq     t0, t1, rv5_rem
     lw      t3, 0(t0)
     lw      t4, 4(t0)
@@ -67,7 +65,7 @@ rv5_mx2:
     addi    t0, t0, 8
     j       rv5_loop
 
-rv5_rem:
+rv5_rem:                        # Odd-N scalar remainder
     beqz    t5, rv5_fin
     lw      t3, 0(t0)
     bge     t3, s3, rv5_mnr
@@ -81,7 +79,7 @@ rv5_mxr:
     fmul.d  f16, f4, f4
     fadd.d  f10, f10, f16
 
-rv5_fin:
+rv5_fin:                        # Finalize double mean, variance, stddev
     fcvt.d.w f6, s0
     fdiv.d  f8, f2, f6
     fdiv.d  f18, f10, f6

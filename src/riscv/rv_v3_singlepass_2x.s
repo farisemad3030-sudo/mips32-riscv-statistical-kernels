@@ -1,7 +1,5 @@
-# ==============================================================================
-# RISC-V RV32F KERNEL V3: Single-Pass + 2x Loop Unrolling + Pointer Stride
-# SIMULATOR: RARS 1.6 (RV32FD)
-# ==============================================================================
+# RV-V3: Single-pass 2x unrolled statistical kernel (RISC-V RV32FD, float)
+# Unfused RV32FD port of MIPS32 V3 with interleaved loads and direct fcvt.s.w.
 
 .data
 N:          .word 5
@@ -28,9 +26,9 @@ kernel_start:
     blez    s0, kernel_end
     li      s3, 0x7fffffff
     lui     s4, 0x80000
-    fcvt.s.w f2, zero               # Sum
-    fmv.s   f10, f2                 # SumSq
-    fmv.s   f14, f2                 # 0.0f
+    fcvt.s.w f2, zero  # Sum
+    fmv.s   f10, f2  # SumSq
+    fmv.s   f14, f2
 
     mv      t0, s1
     andi    t5, s0, 1
@@ -38,7 +36,7 @@ kernel_start:
     slli    t6, t6, 2
     add     t1, s1, t6
 
-rv3_loop:
+rv3_loop:                       # 2x interleaved single-pass loop
     beq     t0, t1, rv3_rem
     lw      t3, 0(t0)
     lw      t4, 4(t0)
@@ -67,7 +65,7 @@ rv3_mx2:
     addi    t0, t0, 8
     j       rv3_loop
 
-rv3_rem:
+rv3_rem:                        # Odd-N scalar remainder
     beqz    t5, rv3_fin
     lw      t3, 0(t0)
     bge     t3, s3, rv3_mnr
@@ -81,7 +79,7 @@ rv3_mxr:
     fmul.s  f16, f4, f4
     fadd.s  f10, f10, f16
 
-rv3_fin:
+rv3_fin:                        # Finalize mean, variance, stddev
     fcvt.s.w f6, s0
     fdiv.s  f8, f2, f6
     fdiv.s  f18, f10, f6

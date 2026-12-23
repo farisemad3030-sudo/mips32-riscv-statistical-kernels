@@ -1,7 +1,5 @@
-# ==============================================================================
-# RISC-V RV32F KERNEL V6: Welford's Single-Pass Online Variance (float)
-# SIMULATOR: RARS 1.6 (RV32FD)
-# ==============================================================================
+# RV-V6: Welford online single-pass statistical kernel (RISC-V RV32FD, float)
+# Direct RV32FD port of MIPS32 V6 using fdiv.s and fmadd.s for the M2 recurrence.
 
 .data
 N:          .word 5
@@ -28,18 +26,18 @@ kernel_start:
     blez    s0, kernel_end
     li      s3, 0x7fffffff
     lui     s4, 0x80000
-    fcvt.s.w f2, zero               # Sum
-    fmv.s   f8, f2                  # Running Mean
-    fmv.s   f10, f2                 # M2
+    fcvt.s.w f2, zero  # Sum
+    fmv.s   f8, f2  # Running Mean
+    fmv.s   f10, f2
     li      t5, 1
-    fcvt.s.w f14, t5                # 1.0f
-    fmv.s   f15, f2                 # k = 0.0f
+    fcvt.s.w f14, t5
+    fmv.s   f15, f2
 
     mv      t0, s1
     slli    t1, s0, 2
     add     t1, s1, t1
 
-rv6_loop:
+rv6_loop:                       # Welford online recurrence loop
     beq     t0, t1, rv6_fin
     lw      t3, 0(t0)
     bge     t3, s3, rv6_mn
@@ -55,11 +53,11 @@ rv6_mx:
     fdiv.s  f17, f16, f15
     fadd.s  f8, f8, f17
     fsub.s  f18, f4, f8
-    fmadd.s f10, f16, f18, f10      # Fused: M2 += delta * delta2
+    fmadd.s f10, f16, f18, f10
     addi    t0, t0, 4
     j       rv6_loop
 
-rv6_fin:
+rv6_fin:                        # Finalize variance = M2 / N
     fdiv.s  f20, f10, f15
     fsqrt.s f22, f20
 kernel_end:

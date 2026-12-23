@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""
-Builds the master Excel workbook: results/MIPS_Profiling_Results.xlsx
-Contains 8 cleanly formatted sheets with 100% LIVE Excel formulas and native charts:
-  1. Executive_Summary     - N=50 & Cross-Scale KPI comparison (V0-V6) + embedded bar chart
-  2. Model_Parameters      - Explicit hardware delay, pipeline latency & L1 cache penalty table
-  3. Scaling_Benchmarks    - Full 70-run scaling table (N=5..100 x V0..V6) with 100% live formulas
-  4. Instruction_Mix       - Dynamic functional-unit & format breakdown (N=50) + stacked bar chart
-  5. Input_Sensitivity     - Ascending, Descending, and 5-seed Random sensitivity at N=50
-  6. Numerical_Stability   - Catastrophic cancellation sweep (M=0..1,000,000) across V0, V3, V5, V6
-  7. L1_Cache_Simulation   - 30-run large-N (64..2048) L1 D-Cache simulation across 5 geometries + chart
-  8. RISCV_Cross_ISA       - 25-run RISC-V RV32FD (RARS 1.6) vs MIPS32 comparison including fmadd.d + chart
-"""
-
 import json
 from pathlib import Path
 import openpyxl
@@ -38,7 +25,6 @@ THIN_BORDER = Border(
     bottom=Side(style="thin", color=BORDER_GRAY),
 )
 
-
 def style_header_row(ws, row_idx, num_cols, fill_hex=NAVY):
     fill = PatternFill(start_color=fill_hex, end_color=fill_hex, fill_type="solid")
     font = Font(name="Calibri", size=10.5, bold=True, color="FFFFFF")
@@ -49,7 +35,6 @@ def style_header_row(ws, row_idx, num_cols, fill_hex=NAVY):
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         cell.border = THIN_BORDER
     ws.row_dimensions[row_idx].height = 28
-
 
 def style_title(ws, title, subtitle, span_cols):
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=span_cols)
@@ -64,7 +49,6 @@ def style_title(ws, title, subtitle, span_cols):
     s.alignment = Alignment(horizontal="left", vertical="center")
     ws.row_dimensions[2].height = 18
 
-
 def autofit_columns(ws, min_w=10, max_w=28):
     for col in ws.columns:
         col_letter = get_column_letter(col[0].column)
@@ -78,7 +62,6 @@ def autofit_columns(ws, min_w=10, max_w=28):
             max_len = max(max_len, len(val))
         ws.column_dimensions[col_letter].width = max(min_w, min(max_w, max_len + 3))
 
-
 def main():
     scaling = json.loads((RESULTS_DIR / "benchmark_data.json").read_text())
     dist_obj = json.loads((RESULTS_DIR / "distribution_data.json").read_text())
@@ -90,9 +73,6 @@ def main():
 
     wb = openpyxl.Workbook()
 
-    # =========================================================================
-    # SHEET 1: Executive_Summary
-    # =========================================================================
     ws1 = wb.active
     ws1.title = "Executive_Summary"
     style_title(
@@ -112,8 +92,8 @@ def main():
     style_header_row(ws1, 4, len(h1))
 
     n50_rows = [r for r in scaling if r["N"] == 50]
-    # Find N=50 row indices on Scaling_Benchmarks (7 kernels per N; N=50 is index 7 -> rows 5 + 7*7 = 54..60)
-    n50_start_row = 5 + 7 * 7  # 54
+
+    n50_start_row = 5 + 7 * 7
 
     for idx, r in enumerate(n50_rows):
         row = 5 + idx
@@ -142,7 +122,6 @@ def main():
         ws1.cell(row=row, column=12).number_format = "#,##0"
         ws1.cell(row=row, column=13).number_format = '0.00"x"'
 
-    # Cross-Scale Summary Table
     ws1.cell(row=14, column=1, value="Cross-Scale Performance & Numerical Stability Summary (N = 5, 50, 100)").font = Font(
         name="Calibri", size=11.5, bold=True, color=SLATE
     )
@@ -156,8 +135,7 @@ def main():
     style_header_row(ws1, 15, len(h1b), fill_hex=SLATE)
 
     by_key = {(r["kernel_id"], r["N"]): r for r in scaling}
-    # N=5 is rows 5..11 on Scaling_Benchmarks; N=100 is rows 5 + 9*7 = 68..74
-    # On Numerical_Stability, M=100,000 is index 10 -> row 15 (cols: D=V0, F=V3, H=V5, J=V6)
+
     stab_col_for_kid = {"V0": "D", "V1": "D", "V2": "F", "V3": "F", "V4": "F", "V5": "H", "V6": "J"}
     for idx, r50 in enumerate(n50_rows):
         kid = r50["kernel_id"]
@@ -203,9 +181,6 @@ def main():
     ws1.add_chart(chart1, "A25")
     autofit_columns(ws1)
 
-    # =========================================================================
-    # SHEET 2: Model_Parameters (Explicit parameters referenced by live formulas)
-    # =========================================================================
     ws_p = wb.create_sheet("Model_Parameters")
     style_title(
         ws_p,
@@ -237,7 +212,7 @@ def main():
         ("L1 Data Cache Hit Time", 1.0, "cycle", "Single-cycle L1D cache access on hit (16-byte / 4-word lines)"),
         ("L1 Data Cache Miss Penalty", 20.0, "cycles/miss", "Standard L1->L2/SRAM miss refill penalty for AMAT calculation"),
     ]
-    # Parameter rows: B5..B21
+
     for idx, (pname, pval, punit, pdesc) in enumerate(params):
         row = 5 + idx
         for c, v in enumerate((pname, pval, punit, pdesc), 1):
@@ -247,9 +222,6 @@ def main():
             cell.alignment = Alignment(horizontal=("center" if c in (2, 3) else "left"), vertical="center")
     autofit_columns(ws_p, min_w=12, max_w=68)
 
-    # =========================================================================
-    # SHEET 3: Scaling_Benchmarks (70 runs, 100% LIVE FORMULAS)
-    # =========================================================================
     ws2 = wb.create_sheet("Scaling_Benchmarks")
     style_title(
         ws2,
@@ -280,7 +252,6 @@ def main():
         tm = r["timing"]
         ps = r["pipeline"]
 
-        # 100% live Excel formulas referencing Model_Parameters!B5:B19
         f_single_ns = f"=E{row}*Model_Parameters!$B$5/1000"
         f_ideal_ns = (
             f"=(H{row}*Model_Parameters!$B$6+I{row}*Model_Parameters!$B$7"
@@ -296,7 +267,7 @@ def main():
             f'N{row}*Model_Parameters!$B$14+O{row}*Model_Parameters!$B$15+P{row}*Model_Parameters!$B$16)'
         )
         f_cpi = f"=T{row}/E{row}"
-        # Cycle-accurate scoreboard total: exact accounting identity IC + Ctrl + LoadUse + FP_RAW + Struct + Drain
+
         f_sim_tot = f"=E{row}+W{row}+X{row}+Y{row}+Z{row}+AA{row}"
         f_sim_cpi = f"=AB{row}/E{row}"
         f_sim_spd = f"=AB{base_r}/AB{row}"
@@ -333,9 +304,6 @@ def main():
 
     autofit_columns(ws2, min_w=9, max_w=24)
 
-    # =========================================================================
-    # SHEET 4: Instruction_Mix (N = 50 breakdown + Stacked Chart)
-    # =========================================================================
     ws3 = wb.create_sheet("Instruction_Mix")
     style_title(
         ws3,
@@ -384,9 +352,6 @@ def main():
     ws3.add_chart(chart3, "A14")
     autofit_columns(ws3)
 
-    # =========================================================================
-    # SHEET 5: Input_Sensitivity (Multi-seed Random + Monotonic at N = 50)
-    # =========================================================================
     ws4 = wb.create_sheet("Input_Sensitivity")
     style_title(
         ws4,
@@ -425,9 +390,6 @@ def main():
         ws4.cell(row=row, column=12).number_format = '0.00"x"'
     autofit_columns(ws4)
 
-    # =========================================================================
-    # SHEET 6: Numerical_Stability (V0 vs V3 vs V5 vs V6 Welford)
-    # =========================================================================
     ws5 = wb.create_sheet("Numerical_Stability")
     style_title(
         ws5,
@@ -474,9 +436,6 @@ def main():
 
     autofit_columns(ws5)
 
-    # =========================================================================
-    # SHEET 7: L1_Cache_Simulation (30 runs, N=64..2048, 5 cache geometries)
-    # =========================================================================
     ws6 = wb.create_sheet("L1_Cache_Simulation")
     style_title(
         ws6,
@@ -526,7 +485,6 @@ def main():
         ws6.cell(row=row, column=15).number_format = "#,##0"
         ws6.cell(row=row, column=16).number_format = "#,##0"
 
-    # Compact V0 vs V5 Cache Miss Summary Table for Chart (Rows 37..43)
     ws6.cell(row=36, column=1, value="Summary: Two-Pass (V0) vs. Single-Pass (V5) L1 Data-Cache Misses Across Array Sizes").font = Font(
         name="Calibri", size=11, bold=True, color=SLATE
     )
@@ -537,8 +495,8 @@ def main():
     cache_ns = [64, 128, 256, 512, 1024, 2048]
     for idx_n, n_val in enumerate(cache_ns):
         srow = 38 + idx_n
-        v0_r = 5 + idx_n * 5      # V0 is offset 0 per N (5 kernels per N: V0, V1, V3, V5, V6)
-        v5_r = 5 + idx_n * 5 + 3  # V5 is offset 3 per N
+        v0_r = 5 + idx_n * 5
+        v5_r = 5 + idx_n * 5 + 3
         vals = [
             f"N={n_val} ({n_val*4}B)",
             f"=H{v0_r}", f"=H{v5_r}",
@@ -567,9 +525,6 @@ def main():
     ws6.add_chart(chart6, "H36")
     autofit_columns(ws6, min_w=10, max_w=24)
 
-    # =========================================================================
-    # SHEET 8: RISCV_Cross_ISA (25 runs, RARS 1.6 RV32FD vs MIPS32)
-    # =========================================================================
     ws7 = wb.create_sheet("RISCV_Cross_ISA")
     style_title(
         ws7,
@@ -614,7 +569,6 @@ def main():
         ws7.cell(row=row, column=15).number_format = "0.00%"
         ws7.cell(row=row, column=16).number_format = '0.00"x"'
 
-    # Build clean 6-row N=50 mini table at rows 32..37 so chart titles come directly from header row
     ws7.cell(row=31, column=1, value="N = 50 Head-to-Head Cross-ISA Summary (MIPS32 vs. RISC-V RV32FD)").font = Font(
         name="Calibri", size=11, bold=True, color=SLATE
     )
@@ -648,7 +602,6 @@ def main():
     chart7.height = 10
     ws7.add_chart(chart7, "G31")
 
-    # Direct RARS 1.6 L1D Cache Verification Table (Rows 40..47)
     rv_cache_rows = riscv_obj.get("cache_check", [])
     if rv_cache_rows:
         ws7.cell(row=40, column=1, value="Direct RARS 1.6 L1 Data-Cache Measurement (N = 1024 & 2048, 16 B Blocks)").font = Font(
@@ -688,7 +641,6 @@ def main():
     out_path = RESULTS_DIR / "MIPS_Profiling_Results.xlsx"
     wb.save(out_path)
     print(f"Created {out_path} with 8 sheets and 100% live formulas!")
-
 
 if __name__ == "__main__":
     main()

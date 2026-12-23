@@ -60,7 +60,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Custom subtle scrollbars for constrained horizontal tables */
 .table-scroll-wrap {
   overflow-x: auto;
   max-width: 100%;

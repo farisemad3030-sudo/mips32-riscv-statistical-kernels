@@ -13,8 +13,8 @@ const GEOMS = [
 ];
 
 export function TradeoffExplorer() {
-  const [nIdx, setNIdx] = useState(7); // default N=50
-  const [cacheNIdx, setCacheNIdx] = useState(5); // default N=2048
+  const [nIdx, setNIdx] = useState(7);
+  const [cacheNIdx, setCacheNIdx] = useState(5);
   const [geom, setGeom] = useState("dm_2KB");
   const [missPenalty, setMissPenalty] = useState(20);
 
@@ -72,7 +72,7 @@ export function TradeoffExplorer() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Left: Unrolling & Scoreboard Speedup Slider */}
+          {}
           <div className="panel-surface rounded-xl p-6">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 font-display text-base font-bold text-[var(--text-primary)]">
@@ -142,7 +142,7 @@ export function TradeoffExplorer() {
             </div>
           </div>
 
-          {/* Right: L1 Cache Capacity & Miss Penalty Explorer */}
+          {}
           <div className="panel-surface rounded-xl p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-base font-bold text-[var(--text-primary)]">

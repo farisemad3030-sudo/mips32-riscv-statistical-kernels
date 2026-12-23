@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""
-Advanced Architecture Experiments (L1 Data-Cache & RISC-V RV32FD Port):
-  Experiment 4: Large-N L1 Data-Cache Simulation (N = 64..2048) via MARS 4.5
-                Memory Observer (512B, 1KB, 2KB DM, 2KB 2-way LRU, 4KB DM; 16B lines)
-  Experiment 5: Cross-ISA MIPS32 vs. RISC-V RV32FD (+ fmadd.d) via RARS 1.6
-                across N = 5, 10, 20, 50, 100 + stability check at M = 100,000
-
-Outputs:
-  - results/cache_data.json
-  - results/riscv_data.json
-"""
-
 import concurrent.futures
 import json
 import math
@@ -47,13 +35,11 @@ RV_KERNELS = [
     ("RV-V6",     "V6", "RISC-V Welford 1-Pass (Float)","rv_v6_welford_singlepass.s",   "float"),
 ]
 
-
 def make_dataset(n: int) -> list[int]:
     if n == 5:
         return [10, 20, 30, 40, 50]
     rng = random.Random(2026 + n)
     return [rng.randint(-500, 500) for _ in range(n)]
-
 
 def exact_stats(arr: list[int]) -> dict:
     n = len(arr)
@@ -61,7 +47,6 @@ def exact_stats(arr: list[int]) -> dict:
     mean = s / n
     var = sum((x - mean) ** 2 for x in arr) / n
     return {"sum": float(s), "avg": mean, "min": min(arr), "max": max(arr), "var": var, "std": math.sqrt(var)}
-
 
 def patch_asm(src_path: Path, arr: list[int], out_path: Path) -> None:
     text = src_path.read_text()
@@ -72,7 +57,6 @@ def patch_asm(src_path: Path, arr: list[int], out_path: Path) -> None:
     text = re.sub(r"^array:\s+\.word\s+.*$", arr_decl, text, flags=re.MULTILINE)
     out_path.write_text(text)
 
-
 def parse_outputs(stdout: str) -> dict:
     out = {}
     for key in ("SUM", "AVG", "MIN", "MAX", "VAR", "STD"):
@@ -82,14 +66,12 @@ def parse_outputs(stdout: str) -> dict:
             out[key.lower()] = int(val) if key in ("MIN", "MAX") else float(val)
     return out
 
-
 def ensure_java_profilers() -> None:
     for name, jar in (("MarsProfiler", MARS_JAR), ("RarsProfiler", RARS_JAR)):
         src = SCRIPTS_DIR / f"{name}.java"
         cls = SCRIPTS_DIR / f"{name}.class"
         if not cls.exists() or cls.stat().st_mtime < src.stat().st_mtime:
             subprocess.run(["javac", "-cp", str(jar), str(src)], check=True)
-
 
 def run_mars_cache(asm_path: Path) -> tuple[dict, dict]:
     cmd = ["java", "-cp", f"{MARS_JAR}{os.pathsep}{SCRIPTS_DIR}", "MarsProfiler", str(asm_path), "2000000"]
@@ -104,7 +86,6 @@ def run_mars_cache(asm_path: Path) -> tuple[dict, dict]:
         raise RuntimeError(f"No PROFILE_JSON: {p.stderr}")
     return out, prof
 
-
 def run_rars_prof(src_path: Path) -> tuple[dict, dict]:
     cmd = ["java", "-cp", f"{RARS_JAR}{os.pathsep}{SCRIPTS_DIR}", "RarsProfiler", str(src_path), "2000000"]
     p = subprocess.run(cmd, capture_output=True, text=True, check=True)
@@ -118,7 +99,6 @@ def run_rars_prof(src_path: Path) -> tuple[dict, dict]:
         raise RuntimeError(f"No RARS_JSON: {p.stderr}")
     return out, prof
 
-
 def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     ensure_java_profilers()
@@ -128,9 +108,6 @@ def main():
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
 
-        # ------------------------------------------------------------------
-        # EXPERIMENT 4: LARGE-N L1 DATA CACHE SIMULATION (N = 64..2048)
-        # ------------------------------------------------------------------
         cache_jobs = []
         for n in CACHE_SIZES:
             arr = make_dataset(n)
@@ -153,10 +130,9 @@ def main():
             assert out["min"] == truth["min"] and out["max"] == truth["max"]
             ks = prof["kernel"]
             caches = prof["caches"]
-            # Self-assertion: every kernel lw matches cache accesses exactly
+
             assert caches["dm_1KB"]["accesses"] == ks["lw"], f"Cache access mismatch {kid} N={n}"
 
-            # Compute AMAT (1-cycle L1 hit + 20-cycle L2/DRAM miss penalty)
             miss_pen = 20.0
             c1 = caches["dm_1KB"]
             c2 = caches["dm_2KB"]
@@ -189,9 +165,6 @@ def main():
                 f"| 2KB-2way misses: V0={v0['caches']['lru2_2KB']['misses']:4d} vs V5={v5['caches']['lru2_2KB']['misses']:4d}"
             )
 
-        # ------------------------------------------------------------------
-        # EXPERIMENT 5: CROSS-ISA MIPS32 vs. RISC-V RV32FD (+ fmadd.d)
-        # ------------------------------------------------------------------
         rv_jobs = []
         for n in RV_SIZES:
             arr = make_dataset(n)
@@ -244,7 +217,6 @@ def main():
                 + " | ".join(f"{r['rv_id']}:{r['rv_kernel']['total']:4d} (vs MIPS {r['mips_equiv']}:{r['mips_equiv_ic']:4d}, -{r['reduction_vs_same_mips_pct']:.1f}%)" for r in rows_n)
             )
 
-        # Quick RISC-V FMA numerical stability check at M = 100,000 & 1,000,000
         base_dev = [-20,-18,-16,-14,-12,-10,-8,-6,-4,-2,2,4,6,8,10,12,14,16,18,20]
         rv_stab = []
         for off in (100000, 1000000):
@@ -256,7 +228,6 @@ def main():
             rv_stab.append({"offset": off, "var": out["var"], "std": out["std"], "err_pct": round(err, 6)})
         print(f"  RV-V5-FMA stability check: {rv_stab}")
 
-        # Direct RARS 1.6 L1D cache simulation for RV-V0, RV-V5, RV-V5-FMA at N = 1024, 2048
         rv_cache_check = []
         for n in (1024, 2048):
             arr = make_dataset(n)
@@ -283,7 +254,6 @@ def main():
     (RESULTS_DIR / "cache_data.json").write_text(json.dumps(cache_records, indent=2))
     (RESULTS_DIR / "riscv_data.json").write_text(json.dumps({"scaling": rv_records, "stability_check": rv_stab, "cache_check": rv_cache_check}, indent=2))
     print("\nSaved results/cache_data.json and results/riscv_data.json successfully!")
-
 
 if __name__ == "__main__":
     main()

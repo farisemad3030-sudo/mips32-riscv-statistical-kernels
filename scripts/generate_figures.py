@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""
-Publication-Grade Scientific Visuals for IEEE Double-Column Paper (V0-V6)
-Follows Matplotlib OO best practices (Okabe-Ito colorblind-safe palette,
-hatching, constrained_layout, vector PDF + 300-DPI PNG outputs sized for IEEEtran).
-"""
-
 import json
 from pathlib import Path
 import numpy as np
@@ -75,7 +69,6 @@ KERNEL_LABELS = {
     "V6": "V6: Welford 1-Pass (Float)",
 }
 
-
 def save_fig(fig, stem: str):
     fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight", facecolor="white")
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=300, bbox_inches="tight", facecolor="white")
@@ -83,10 +76,6 @@ def save_fig(fig, stem: str):
     plt.close(fig)
     print(f"Saved {stem} (.pdf/.png/.svg) to figures/")
 
-
-# =============================================================================
-# FIGURE 1: Architectural Execution Flow Diagram (Baseline vs Optimized)
-# =============================================================================
 def make_fig1_architecture(scaling):
     r0 = [r for r in scaling if r["N"] == 50 and r["kernel_id"] == "V0"][0]
     r3 = [r for r in scaling if r["N"] == 50 and r["kernel_id"] == "V3"][0]
@@ -164,10 +153,6 @@ def make_fig1_architecture(scaling):
 
     save_fig(fig, "fig1_architecture")
 
-
-# =============================================================================
-# FIGURE 2: Dynamic Instruction Scaling & Speedup (N = 5..100, V0..V6)
-# =============================================================================
 def make_fig2_scaling(scaling):
     sizes = sorted(set(r["N"] for r in scaling))
     by_k = {k: [] for k in KERNEL_COLORS}
@@ -230,10 +215,6 @@ def make_fig2_scaling(scaling):
 
     save_fig(fig, "fig2_scaling_ic")
 
-
-# =============================================================================
-# FIGURE 3: Stacked Instruction Mix at N = 50 (Single-column, V0..V6)
-# =============================================================================
 def make_fig3_mix(scaling):
     rows = [r for r in scaling if r["N"] == 50]
     kids = [r["kernel_id"] for r in rows]
@@ -292,10 +273,6 @@ def make_fig3_mix(scaling):
 
     save_fig(fig, "fig3_instruction_mix")
 
-
-# =============================================================================
-# FIGURE 4: Pareto Trade-Off (Speedup vs Code Size) & Ordering Sensitivity (V0..V6)
-# =============================================================================
 def make_fig4_tradeoffs(scaling, dist_summary):
     rows50 = [r for r in scaling if r["N"] == 50]
 
@@ -304,7 +281,6 @@ def make_fig4_tradeoffs(scaling, dist_summary):
     statics = [r["kernel"]["static"] for r in rows50]
     speedups = [r["single_cycle_speedup"] for r in rows50]
 
-    # Pareto frontier: V2 -> V3/V5 -> V4
     pareto_idx = [2, 3, 4]
     ax1.plot([statics[i] for i in pareto_idx], [speedups[i] for i in pareto_idx],
              color=C_TEAL, linestyle="--", linewidth=1.3, alpha=0.85, label="Pareto Frontier")
@@ -336,7 +312,6 @@ def make_fig4_tradeoffs(scaling, dist_summary):
     ax1.set_ylim(0.88, 2.30)
     ax1.legend(loc="lower right", frameon=True, edgecolor="#CBD5E0")
 
-    # Panel (b): All 7 kernels (V3/V5 combined label since exact identical IC)
     plot_kids = ["V0", "V1", "V2", "V3", "V4", "V6"]
     plot_labels = ["V0", "V1", "V2", "V3/V5", "V4", "V6"]
     dists = ["ascending", "descending", "random"]
@@ -368,10 +343,6 @@ def make_fig4_tradeoffs(scaling, dist_summary):
 
     save_fig(fig, "fig4_tradeoff_codesize")
 
-
-# =============================================================================
-# FIGURE 5: Numerical Stability Stress Test (Single-column, V0 vs V3 vs V5 vs V6)
-# =============================================================================
 def make_fig5_stability(stability):
     offsets = sorted(set(r["offset"] for r in stability if r["offset"] > 0))
     smap = {(r["offset"], r["kernel_id"]): r for r in stability}
@@ -420,14 +391,9 @@ def make_fig5_stability(stability):
 
     save_fig(fig, "fig5_numerical_stability")
 
-
-# =============================================================================
-# FIGURE 6: L1 Data-Cache Miss Scaling & Cross-ISA RISC-V RV32FD Comparison
-# =============================================================================
 def make_fig6_cache_riscv(cache_data, riscv_obj):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.95), constrained_layout=True)
 
-    # --- Panel (a): L1 Data-Cache Misses across N = 64..2048 ---
     ns = [64, 128, 256, 512, 1024, 2048]
     cmap = {(r["N"], r["kernel_id"]): r["caches"] for r in cache_data}
     v0_1k = [cmap[(n, "V0")]["dm_1KB"]["misses"] for n in ns]
@@ -467,7 +433,6 @@ def make_fig6_cache_riscv(cache_data, riscv_obj):
     ax1.set_ylim(0, 1160)
     ax1.legend(loc="upper left", frameon=True, edgecolor="#CBD5E0", fontsize=6.4)
 
-    # --- Panel (b): Cross-ISA Comparison at N = 50 (MIPS32 vs RISC-V RV32FD) ---
     rv50 = [r for r in riscv_obj["scaling"] if r["N"] == 50]
     labels = ["V0\n(2P)", "V3\n(1P 2×f)", "V5\n(1P 2×d)", "V5+FMA\n(fmadd.d)", "V6\n(Welf.)"]
     mips_vals = [r["mips_equiv_ic"] for r in rv50]
@@ -499,7 +464,6 @@ def make_fig6_cache_riscv(cache_data, riscv_obj):
 
     save_fig(fig, "fig6_cache_riscv")
 
-
 def main():
     scaling = json.loads((RESULTS_DIR / "benchmark_data.json").read_text())
     dist_obj = json.loads((RESULTS_DIR / "distribution_data.json").read_text())
@@ -514,7 +478,6 @@ def main():
     make_fig5_stability(stability)
     make_fig6_cache_riscv(cache_data, riscv_obj)
     print("All 6 publication figures regenerated cleanly!")
-
 
 if __name__ == "__main__":
     main()

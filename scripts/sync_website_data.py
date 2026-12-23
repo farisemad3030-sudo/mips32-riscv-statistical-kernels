@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""
-Single validated data-generation pipeline for website/.
-Reads directly from archived results/*.json and kernel source files,
-writes website/src/data/researchData.json and copies downloadable assets
-to website/public/downloads/ without fabricating or altering any numbers.
-"""
-
 import json
 import shutil
 from pathlib import Path
@@ -15,7 +8,6 @@ RESULTS = ROOT / "results"
 WEBSITE = ROOT / "website"
 DATA_OUT = WEBSITE / "src" / "data" / "researchData.json"
 DOWNLOADS = WEBSITE / "public" / "downloads"
-
 
 def extract_block(path: Path, start_label: str, stop_labels: tuple[str, ...], max_lines: int = 34) -> str:
     lines = path.read_text().splitlines()
@@ -30,7 +22,6 @@ def extract_block(path: Path, start_label: str, stop_labels: tuple[str, ...], ma
         out.append(ln)
     return "\n".join(out).rstrip()
 
-
 def main() -> None:
     DATA_OUT.parent.mkdir(parents=True, exist_ok=True)
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
@@ -41,7 +32,6 @@ def main() -> None:
     cache = json.loads((RESULTS / "cache_data.json").read_text())
     riscv = json.loads((RESULTS / "riscv_data.json").read_text())
 
-    # Extract assembly loop excerpts dynamically by label
     snippets = {
         "v0_pass2": extract_block(ROOT / "src" / "kernels" / "v0_baseline_2pass.asm", "v0_pass2_loop:", ("kernel_end:",)),
         "v3_loop": extract_block(ROOT / "src" / "kernels" / "v3_singlepass_unrolled2x.asm", "v3_loop:", ("v3_rem:",)),
@@ -143,7 +133,6 @@ def main() -> None:
 
     DATA_OUT.write_text(json.dumps(payload, separators=(",", ":")))
 
-    # Sync downloadable artifacts to public/downloads/
     copies = [
         (ROOT / "paper" / "IEEE_Paper.pdf", DOWNLOADS / "IEEE_Paper.pdf"),
         (ROOT / "paper" / "references.bib", DOWNLOADS / "references.bib"),
@@ -162,7 +151,6 @@ def main() -> None:
         shutil.copy2(src, dst)
 
     print(f"Synced {DATA_OUT} ({DATA_OUT.stat().st_size // 1024} KB) and {len(copies)} downloadable files.")
-
 
 if __name__ == "__main__":
     main()

@@ -1,33 +1,8 @@
-# ==============================================================================
-# PROJECT:   Software Optimization and Dynamic Instruction Profiling for
-#            MIPS32 Statistical Kernels (Interactive QtSPIM / MARS 4.5 Demo)
-# COURSE:    ECE 342 Computer Organization - Fall 2026
-# INSTRUCTOR: Dr. Zainab Hassan Hassan
-# SIMULATOR: QtSPIM / SPIM & MARS 4.5
-#
-# DESCRIPTION:
-#   Interactive console driver demonstrating and cross-verifying all seven
-#   MIPS32 statistical kernels (Sum, Mean, Min, Max, Population Variance,
-#   Standard Deviation) on user-supplied integer arrays (1 <= N <= 50):
-#     Mode 0 : Run & Verify ALL 7 Kernels Sequentially
-#     Mode 1 : V0 - Baseline Two-Pass (Indexed Addressing, float)
-#     Mode 2 : V1 - Two-Pass + 2x Loop Unrolling (Indexed, float)
-#     Mode 3 : V2 - True Single-Pass 1x (Pointer-Increment, float)
-#     Mode 4 : V3 - Single-Pass + 2x Loop Unrolling (Pointer, float)
-#     Mode 5 : V4 - Single-Pass + 4x Loop Unrolling (Pointer, float)
-#     Mode 6 : V5 - Single-Pass + 2x Unrolled (IEEE-754 double)
-#     Mode 7 : V6 - Welford's Single-Pass Online Variance (float)
-#
-# CALLING CONVENTION (Integer Callee-Saved Leaf Subroutines + FP Contract):
-#   Inputs : $a0 = N, $a1 = &array[0]
-#   Outputs: $v0 = Min (int32), $v1 = Max (int32)
-#            $f2 = Sum, $f8 = Mean, $f20 = Variance, $f22 = StdDev
-#            (even register pairs in V5 for IEEE-754 double; $f24 scratch in V5)
-#   Integer callee-saved registers ($s0-$s7, $sp, $fp, $ra) are NEVER modified.
-# ==============================================================================
+# Interactive MIPS32 statistical kernel driver (QtSPIM / MARS 4.5, Modes 0-7)
+# Mode 0 runs and compares all seven kernels (V0-V6); Modes 1-7 run one selected kernel.
 
 .data
-array:          .space  200                     # Up to 50 x 32-bit integers
+array:          .space  200
 banner:         .asciiz "\n==============================================================\n  MIPS32 Statistical Kernel Optimization Suite (ECE 342)\n==============================================================\n"
 prompt_n:       .asciiz "Enter number of elements N (1-50): "
 prompt_int:     .asciiz "Enter integer: "
@@ -64,9 +39,7 @@ main:
     la      $a0, banner
     syscall
 
-# ------------------------------------------------------------------------------
 # STEP 1: READ & VALIDATE ARRAY SIZE N (1..50)
-# ------------------------------------------------------------------------------
 read_n:
     li      $v0, 4
     la      $a0, prompt_n
@@ -74,7 +47,7 @@ read_n:
 
     li      $v0, 5
     syscall
-    move    $s0, $v0                # $s0 = N
+    move    $s0, $v0
 
     blez    $s0, bad_n
     li      $t0, 50
@@ -88,10 +61,10 @@ bad_n:
     j       read_n
 
 read_elements:
-    la      $s1, array              # $s1 = base pointer
+    la      $s1, array
     move    $t0, $s1
     sll     $t1, $s0, 2
-    add     $t1, $s1, $t1           # $t1 = end pointer
+    add     $t1, $s1, $t1
 
 input_loop:
     beq     $t0, $t1, print_array
@@ -130,9 +103,7 @@ print_arr_done:
     la      $a0, msg_close
     syscall
 
-# ------------------------------------------------------------------------------
 # STEP 2: SELECT KERNEL MODE (0..7)
-# ------------------------------------------------------------------------------
 select_mode:
     li      $v0, 4
     la      $a0, menu_mode
@@ -140,7 +111,7 @@ select_mode:
 
     li      $v0, 5
     syscall
-    move    $s2, $v0                # $s2 = Mode
+    move    $s2, $v0
 
     bltz    $s2, bad_mode
     li      $t0, 7
@@ -304,18 +275,13 @@ exit_program:
     li      $v0, 10
     syscall
 
-# ==============================================================================
-# INTEGER CALLEE-SAVED LEAF KERNEL SUBROUTINES ($s0-$s7 strictly untouched)
 # Inputs : $a0 = N, $a1 = &array[0]
-# Outputs: $v0 = Min, $v1 = Max, $f2 = Sum, $f8 = Mean, $f20 = Var, $f22 = StdDev
 # Callee-saved registers ($s0-$s7) are strictly untouched.
-# ==============================================================================
 
-# --- V0: Baseline Two-Pass ---
 kernel_v0:
     blez    $a0, kv0_ret
-    li      $v0, 0x7fffffff         # Min
-    lui     $v1, 0x8000             # Max
+    li      $v0, 0x7fffffff  # Min
+    lui     $v1, 0x8000  # Max
     mtc1    $zero, $f2
     cvt.s.w $f2, $f2
 
@@ -362,7 +328,6 @@ kv0_p2_done:
 kv0_ret:
     jr      $ra
 
-# --- V1: Two-Pass + 2x Loop Unrolling ---
 kernel_v1:
     blez    $a0, kv1_ret
     li      $v0, 0x7fffffff
@@ -455,7 +420,6 @@ kv1_p2_done:
 kv1_ret:
     jr      $ra
 
-# --- V2: Single-Pass 1x Pointer-Increment ---
 kernel_v2:
     blez    $a0, kv2_ret
     li      $v0, 0x7fffffff
@@ -498,7 +462,6 @@ kv2_ok:
 kv2_ret:
     jr      $ra
 
-# --- V3: Single-Pass + 2x Unrolled ---
 kernel_v3:
     blez    $a0, kv3_ret
     li      $v0, 0x7fffffff
@@ -569,7 +532,6 @@ kv3_ok:
 kv3_ret:
     jr      $ra
 
-# --- V4: Single-Pass + 4x Unrolled ---
 kernel_v4:
     blez    $a0, kv4_ret
     li      $v0, 0x7fffffff
@@ -668,7 +630,6 @@ kv4_ok:
 kv4_ret:
     jr      $ra
 
-# --- V5: Single-Pass + 2x Unrolled (IEEE-754 double) ---
 kernel_v5:
     blez    $a0, kv5_ret
     li      $v0, 0x7fffffff
@@ -739,7 +700,6 @@ kv5_ok:
 kv5_ret:
     jr      $ra
 
-# --- V6: Welford's Single-Pass Online Variance (float) ---
 kernel_v6:
     blez    $a0, kv6_ret
     li      $v0, 0x7fffffff
@@ -782,12 +742,9 @@ kv6_fin:
 kv6_ret:
     jr      $ra
 
-# ==============================================================================
-# DISPLAY HELPERS (O32-Compliant: $a0 = header, $a1 = Min, $a2 = Max)
-# ==============================================================================
 print_float_results:
     li      $v0, 4
-    syscall                         # header in $a0
+    syscall
 
     la      $a0, lbl_sum
     syscall
@@ -837,7 +794,7 @@ print_float_results:
 
 print_double_results:
     li      $v0, 4
-    syscall                         # header in $a0
+    syscall
 
     la      $a0, lbl_sum
     syscall

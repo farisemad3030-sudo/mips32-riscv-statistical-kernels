@@ -1,7 +1,5 @@
-# ==============================================================================
-# RISC-V RV32F KERNEL V0: Baseline Two-Pass Statistical Kernel (Indexed)
-# SIMULATOR: RARS 1.6 (RV32FD)
-# ==============================================================================
+# RV-V0: Baseline two-pass statistical kernel (RISC-V RV32FD, float)
+# Direct RV32FD port of MIPS32 V0 using native compare-and-branch (bge/ble).
 
 .data
 N:          .word 5
@@ -26,35 +24,35 @@ main:
 
 kernel_start:
     blez    s0, kernel_end
-    li      s3, 0x7fffffff          # Min = INT_MAX
-    lui     s4, 0x80000             # Max = INT_MIN (-2147483648)
-    fcvt.s.w f2, zero               # Sum = 0.0f
+    li      s3, 0x7fffffff  # Min = INT_MAX
+    lui     s4, 0x80000  # Max = INT_MIN (-2147483648)
+    fcvt.s.w f2, zero  # Sum = 0.0f
 
-    li      t0, 0                   # i = 0
-rv0_p1:
+    li      t0, 0
+rv0_p1:                         # Pass 1: sum, min, max
     beq     t0, s0, rv0_p1_done
     slli    t1, t0, 2
     add     t2, s1, t1
     lw      t3, 0(t2)
 
-    bge     t3, s3, rv0_smin        # Native 1-instruction compare-branch!
+    bge     t3, s3, rv0_smin
     mv      s3, t3
 rv0_smin:
-    ble     t3, s4, rv0_smax        # Native 1-instruction compare-branch!
+    ble     t3, s4, rv0_smax
     mv      s4, t3
 rv0_smax:
-    fcvt.s.w f4, t3                 # Direct int->float (no mtc1!)
+    fcvt.s.w f4, t3
     fadd.s  f2, f2, f4
     addi    t0, t0, 1
     j       rv0_p1
 
 rv0_p1_done:
-    fcvt.s.w f6, s0                 # float(N)
-    fdiv.s  f8, f2, f6              # Mean
+    fcvt.s.w f6, s0
+    fdiv.s  f8, f2, f6  # Mean
 
     li      t0, 0
-    fcvt.s.w f10, zero              # SSD = 0.0f
-rv0_p2:
+    fcvt.s.w f10, zero
+rv0_p2:                         # Pass 2: sum of squared deviations
     beq     t0, s0, rv0_p2_done
     slli    t1, t0, 2
     add     t2, s1, t1
@@ -67,8 +65,8 @@ rv0_p2:
     j       rv0_p2
 
 rv0_p2_done:
-    fdiv.s  f20, f10, f6            # Variance
-    fsqrt.s f22, f20                # StdDev
+    fdiv.s  f20, f10, f6  # Variance
+    fsqrt.s f22, f20  # StdDev
 kernel_end:
 
     li      a7, 4

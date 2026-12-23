@@ -59,7 +59,7 @@ export function MotivationSection() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {/* V3 Single-Pass Float */}
+          {}
           <div className="panel-surface rounded-xl p-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-bold text-[var(--text-secondary)]">
@@ -86,7 +86,7 @@ export function MotivationSection() {
             </pre>
           </div>
 
-          {/* V6 Welford Float */}
+          {}
           <div className="panel-surface rounded-xl p-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-bold text-[var(--text-secondary)]">
@@ -107,7 +107,7 @@ export function MotivationSection() {
             </pre>
           </div>
 
-          {/* V5 Single-Pass Double */}
+          {}
           <div className="panel-surface rounded-xl border-[var(--accent-secondary)]/50 p-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-bold text-[var(--accent-secondary)]">

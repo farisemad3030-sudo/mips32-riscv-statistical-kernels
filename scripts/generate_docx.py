@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-Generates Team_Responsibilities.docx detailing each team member's
-contributions and file ownership for ECE 342 (Fall 2026).
-"""
-
 from datetime import datetime
 from pathlib import Path
 import docx
@@ -23,13 +18,11 @@ NAVY_RGB = RGBColor(0x1B, 0x36, 0x5D)
 SLATE_RGB = RGBColor(0x2C, 0x52, 0x82)
 GRAY_RGB = RGBColor(0x4A, 0x55, 0x68)
 
-
 def set_cell_bg(cell, hex_color):
     tcPr = cell._tc.get_or_add_tcPr()
     shd = OxmlElement("w:shd")
     shd.set(qn("w:fill"), hex_color)
     tcPr.append(shd)
-
 
 def set_cell_margins(cell, top=80, bottom=80, left=110, right=110):
     tcPr = cell._tc.get_or_add_tcPr()
@@ -40,7 +33,6 @@ def set_cell_margins(cell, top=80, bottom=80, left=110, right=110):
         node.set(qn("w:type"), "dxa")
         tcMar.append(node)
     tcPr.append(tcMar)
-
 
 def set_table_col_widths(table, widths_in):
     """Enforce exact fixed column widths in both Microsoft Word and LibreOffice."""
@@ -84,7 +76,6 @@ def set_table_col_widths(table, widths_in):
             tcW.set(qn("w:type"), "dxa")
             tcPr.append(tcW)
 
-
 def style_table_borders(table, color="CBD5E0"):
     tblPr = table._tbl.tblPr
     borders = OxmlElement("w:tblBorders")
@@ -96,7 +87,6 @@ def style_table_borders(table, color="CBD5E0"):
         el.set(qn("w:color"), color)
         borders.append(el)
     tblPr.append(borders)
-
 
 def add_section_heading(doc, text):
     p = doc.add_paragraph()
@@ -118,7 +108,6 @@ def add_section_heading(doc, text):
     pBdr.append(bottom)
     pPr.append(pBdr)
     return p
-
 
 def build_docx(members=None):
     if members is None:
@@ -192,7 +181,6 @@ def build_docx(members=None):
         sec.left_margin = Inches(0.65)
         sec.right_margin = Inches(0.65)
 
-    # Header Banner
     title_p = doc.add_paragraph()
     title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     title_p.paragraph_format.space_after = Pt(2)
@@ -220,7 +208,6 @@ def build_docx(members=None):
     r3.font.italic = True
     r3.font.color.rgb = GRAY_RGB
 
-    # Section 1: Summary Matrix
     add_section_heading(doc, "1. Team Roster & Responsibility Matrix")
 
     tbl = doc.add_table(rows=1 + len(members), cols=5)
@@ -263,7 +250,6 @@ def build_docx(members=None):
             run.font.size = Pt(9.5)
             run.font.bold = (i == 0)
 
-    # Section 2: Detailed Breakdown per Member
     add_section_heading(doc, "2. Detailed Individual Contributions")
 
     for idx, m in enumerate(members, 1):
@@ -290,7 +276,6 @@ def build_docx(members=None):
     out_path = ROOT / "Team_Responsibilities.docx"
     doc.save(out_path)
     print(f"Created {out_path} successfully!")
-
 
 if __name__ == "__main__":
     build_docx()

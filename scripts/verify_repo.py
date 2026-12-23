@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-Offline Integrity, Statistical Consistency, Privacy & Workbook Verification Script.
-Executed automatically in GitHub Actions (.github/workflows/verify.yml).
-"""
-
 import json
 import re
 import sys
@@ -13,7 +8,6 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-
 
 def check_datasets() -> None:
     scaling = json.loads((RESULTS / "benchmark_data.json").read_text())
@@ -31,7 +25,6 @@ def check_datasets() -> None:
     assert len(riscv["stability_check"]) == 2, f"Expected 2 riscv stability rows, got {len(riscv['stability_check'])}"
     assert len(riscv["cache_check"]) == 6, f"Expected 6 riscv cache rows, got {len(riscv['cache_check'])}"
 
-    # Verify exact cycle-accounting invariant on all 70 scaling runs
     for r in scaling:
         assert r["verified"] is True, f"Unverified run: {r['kernel_id']} N={r['N']}"
         ks = r["kernel"]
@@ -47,7 +40,6 @@ def check_datasets() -> None:
         )
         assert ps["total_cycles"] == expected_cyc, f"Cycle mismatch in {r['kernel_id']} N={r['N']}"
 
-    # Spot-check headline experimental claims
     n50 = {r["kernel_id"]: r for r in scaling if r["N"] == 50}
     assert n50["V0"]["kernel"]["total"] == 1228
     assert n50["V3"]["kernel"]["total"] == 610
@@ -68,7 +60,6 @@ def check_datasets() -> None:
     assert rv50["RV-V5-FMA"]["rv_kernel"]["total"] == 407
 
     print("[PASS] All 280 configurations (497 runs) & invariants verified.")
-
 
 def check_excel() -> None:
     wb_path = RESULTS / "MIPS_Profiling_Results.xlsx"
@@ -103,7 +94,6 @@ def check_excel() -> None:
                     )
     assert formula_count >= 1000, f"Too few live formulas: {formula_count}"
     print(f"[PASS] Excel workbook verified: {len(wb.sheetnames)} sheets, {formula_count} live formulas ({cached_count} cached).")
-
 
 def check_privacy_and_assets() -> None:
     blocked_patterns = [
@@ -159,7 +149,6 @@ def check_privacy_and_assets() -> None:
     assert (ROOT / "paper" / "IEEE_Paper.pdf").exists()
     assert (ROOT / "Team_Responsibilities.docx").exists()
     print("[PASS] Privacy scan clean & all paper/figure/docs deliverables present.")
-
 
 if __name__ == "__main__":
     check_datasets()

@@ -18,7 +18,6 @@ import rars.riscv.hardware.RegisterFile;
 
 public class RarsProfiler {
 
-    /** Exact set-associative / direct-mapped LRU L1 Data Cache model (16B blocks = 4 words). */
     static class L1Cache {
         final String name;
         final int numSets;
@@ -99,7 +98,7 @@ public class RarsProfiler {
         void record(ProgramStatement stmt) {
             total++;
             int bin = stmt.getBinaryStatement();
-            int opcode = bin & 0x7F; // RISC-V 7-bit major opcode
+            int opcode = bin & 0x7F;
 
             BasicInstruction instr = (BasicInstruction) stmt.getInstruction();
             if (instr != null) {
@@ -111,33 +110,33 @@ public class RarsProfiler {
             }
 
             switch (opcode) {
-                case 0x03: // LOAD (lw, lh, lb, etc.)
-                case 0x07: // LOAD-FP (flw, fld)
-                case 0x23: // STORE
-                case 0x27: // STORE-FP
+                case 0x03:
+                case 0x07:
+                case 0x23:
+                case 0x27:
                     memory++;
                     break;
-                case 0x63: // BRANCH (beq, bne, blt, bge, ...)
+                case 0x63:
                     branch++;
                     break;
-                case 0x6F: // JAL
-                case 0x67: // JALR
+                case 0x6F:
+                case 0x67:
                     jump++;
                     break;
-                case 0x13: // OP-IMM (addi, slli, andi, ...)
-                case 0x33: // OP (add, sub, mul, div, ...)
-                case 0x37: // LUI
-                case 0x17: // AUIPC
+                case 0x13:
+                case 0x33:
+                case 0x37:
+                case 0x17:
                     alu++;
                     break;
-                case 0x43: // MADD (fmadd.s / fmadd.d)
-                case 0x47: // MSUB
-                case 0x4B: // NMSUB
-                case 0x4F: // NMADD
-                case 0x53: // OP-FP (fadd, fsub, fmul, fdiv, fsqrt, fcvt, flt, fmv, ...)
+                case 0x43:
+                case 0x47:
+                case 0x4B:
+                case 0x4F:
+                case 0x53:
                     fp++;
                     break;
-                default:   // SYSTEM (ecall) etc.
+                default:
                     other++;
                     break;
             }
@@ -236,7 +235,7 @@ public class RarsProfiler {
                         }
                     }
                 } catch (AddressErrorException e) {
-                    // ignore
+
                 }
             }
         };

@@ -60,9 +60,7 @@ Statistical summary kernels---sum, mean, minimum, maximum, population variance, 
 MIPS32, RISC-V RV32FD, dynamic instruction profiling, loop unrolling, single-pass variance, L1 data cache, Welford's algorithm, MARS 4.5, QtSPIM, RARS 1.6, IEEE-754 stability.
 \end{IEEEkeywords}
 
-% ==============================================================================
 \section{Introduction}
-% ==============================================================================
 Descriptive statistical reductions---sum, mean, minimum, maximum, population variance, and standard deviation---execute continuously on embedded microcontrollers and digital signal processors for sensor calibration, anomaly detection, and edge feature extraction~\cite{guthaus2001mibench}. On load-store RISC processors modeled on the MIPS32 Instruction Set Architecture (ISA), execution time depends on dynamic instruction count ($\mathrm{IC}$), average cycles per instruction ($\mathrm{CPI}$), and clock cycle period ($T_{\mathrm{clk}}$)~\cite{patterson2020computer,hennessy2019architecture}. Because modifying processor hardware increases silicon area and critical-path latency, software optimization at the assembly and compiler-backend layer remains the primary mechanism for accelerating recurring kernels on fixed hardware.
 
 A textbook two-pass implementation traverses the input array twice: Pass~1 accumulates the sum and tracks extrema to compute $\bar{x} = \frac{1}{N}\sum x_i$, while Pass~2 re-reads every element from memory, re-converts each 32-bit integer into floating-point representation via Coprocessor~1 (COP1), and accumulates squared deviations $\sum (x_i - \bar{x})^2$. Although numerically well-conditioned, this structure doubles memory reads, duplicates integer-to-float conversions, and doubles loop-control branch and jump executions.
@@ -76,16 +74,12 @@ To answer this rigorously, we conduct a five-experiment ablation and cross-ISA s
     \item \textbf{Architectural, Hazard \& Stability Frontier:} We contrast additive vs.\ cycle-accurate hazard simulation (quantifying exact load-use and FP RAW stall elimination via interleaving), code-size Pareto efficiency, five-seed ordering sensitivity, catastrophic cancellation ($M \in [0, 10^6]$), large-$N$ L1 cache cliffs ($N=64\text{--}2048$), and cross-ISA \texttt{RV32FD} FMA acceleration.
 \end{enumerate}
 
-% ==============================================================================
 \section{Related Work}
-% ==============================================================================
 MIPS32 is a canonical ISA for studying the hardware--software interface~\cite{patterson2020computer,hennessy2019architecture}, supported by SPIM/QtSPIM~\cite{larus1990spim} and MARS~4.5~\cite{vollmar2006mars}. Embedded suites like MiBench~\cite{guthaus2001mibench} similarly decompose dynamic mixes across ALU, memory, branch, and FP classes. Loop unrolling has been quantified since Dongarra and Hinds~\cite{dongarra1979unrolling}: Davidson and Jinturkar~\cite{davidson1995improving} reduced branch frequency and exposed ILP, Huang and Leng~\cite{huang1999generalized} handled arbitrary trip counts via remainder epilogues, and Sarkar~\cite{sarkar2000optimized} balanced unrolling against register pressure, while Chen et al.~\cite{chen1993code} showed code bloat hurts instruction caches---a trade-off still modeled in modern HLS~\cite{zacharopoulos2018ml}.
 
 In numerical analysis, Chan et al.~\cite{chan1983algorithms} showed that one-pass $\sigma^2 = \frac{1}{N}\sum x_i^2 - \bar{x}^2$ suffers catastrophic cancellation in finite precision, while Welford~\cite{welford1962note} proposed a stable online recurrence costing one division per element. Goldberg~\cite{goldberg1991floating} and IEEE Std 754-2019~\cite{ieee754_2019} establish how \texttt{binary64} (53-bit significand) extends stability over \texttt{binary32} (24-bit), and RISC-V \texttt{RV32FD}~\cite{waterman2019riscv} adds native compare-and-branch, direct \texttt{fcvt.d.w}, and single-rounding \texttt{fmadd.d}. Our study unites all four dimensions in one verified benchmark suite.
 
-% ==============================================================================
 \section{Methodology and Kernel Architecture}
-% ==============================================================================
 
 \subsection{Experimental Platform and Exact Instrumentation}
 All seven standalone kernels and the interactive driver use standard MIPS32 instructions supported identically by SPIM/QtSPIM and MARS~4.5. Rather than embedding manual counter increments inside loops---which miss pseudo-instruction expansions (e.g., \texttt{bge} expanding to \texttt{slt}+\texttt{beq}) and distort counts---or measuring interactive I/O syscalls, every standalone kernel isolates its pure computation between global labels \texttt{kernel\_start} and \texttt{kernel\_end}.
@@ -148,9 +142,7 @@ C_{\mathrm{sim}} = \mathrm{IC} + S_{\mathrm{ctrl}} + S_{\mathrm{ld}} + S_{\mathr
 \end{equation}
 verified to satisfy Eq.~(\ref{eq:pipe}) identically across all 70 scaling runs.
 
-% ==============================================================================
 \section{Experimental Results}
-% ==============================================================================
 
 \subsection{Dynamic Instruction Scaling and Single-Cycle Speedup}
 Every scaling configuration produced exact ground-truth agreement across MARS~4.5 and SPIM~8.0. Table~\ref{tab:scaling} lists pure-kernel dynamic instruction counts at five representative sizes, and Fig.~\ref{fig:scaling} plots the full 10-point curves.
@@ -314,16 +306,12 @@ V6 (Welford 1P f)\textsuperscript{$\dagger$} & 929 & 727 & -21.7\% & 1,422 & 1.7
 
 \textbf{RISC-V \texttt{RV32FD} Cross-ISA Advantage:} Porting identical kernels removes 16.5\%--24.9\% of dynamic instructions across V0/V3/V5 ($N=50$) and shrinks static size 16.2\%--17.5\% (23.8\% for \texttt{RV-V5-FMA}: 48 vs.\ 63 words) via native \texttt{bge}/\texttt{ble} (vs.\ \texttt{slt}+\texttt{beq}) and direct \texttt{fcvt.d.w} (vs.\ \texttt{mtc1}+\texttt{cvt.d.w}); \texttt{RV-V6} uses \texttt{fmadd.s} for $M_2$ (-21.7\%, 727 vs.\ 929; unfused 777, -16.4\%). Using \texttt{fmadd.d}/\texttt{fnmsub.d} in \texttt{RV-V5-FMA} cuts another 51 instructions at $N=50$ (407 vs.\ 610 MIPS V5, \textbf{-33.3\%}; \textbf{3.02$\times$} vs.\ MIPS V0 at $N=50$, \textbf{3.12$\times$} at $N=100$: 777 vs.\ 2,423) with \textbf{0.000\%} error ($M=10^5, 10^6$) and verified \textbf{-50.0\%} L1D misses in RARS~1.6 (257/513 vs.\ 514/1,026).
 
-% ==============================================================================
 \section{Discussion and Limitations}
-% ==============================================================================
 Synthesizing all five experiments yields three architectural principles. First, \textbf{memory-pass fusion dominates loop unrolling} (-44.46\% vs.\ -20.03\% at $N=50$) and cuts L1 cache misses in half once $4N > C_{\mathrm{L1}}$ across both MIPS32 and RISC-V. Second, \textbf{interleaved unrolling defeats both IC and CPI}: whereas the additive model $C_{\mathrm{pipe}}$ predicted higher CPI for V3/V5, trace-driven scoreboard simulation ($C_{\mathrm{sim}}$) proves 2$\times$ interleaving eliminates all load-use stalls and 76.9\%--84.1\% of FP RAW stalls, driving true CPI from 1.588 (V0) down to 1.344 (V3) and 1.411 (V5) and making 64-bit V5 \textbf{2.44$\times$ faster than Welford V6} at exact 0.000\% accuracy. Third, \textbf{ISA encoding amplifies software gains}: RISC-V \texttt{RV32FD} + \texttt{fmadd.d} compounds software optimization to 3.02--3.12$\times$ total dynamic instruction speedup over baseline MIPS V0.
 
 Three \textbf{limitations} bound our scope: (1) Eq.~(\ref{eq:single}) normalizes instruction counts to a 600~ps \texttt{lw} path, whereas physical combinational \texttt{div.d}/\texttt{sqrt.d} hardware requires multi-cycle COP1 execution captured by Eq.~(\ref{eq:pipe}) (only a 5.0\% simulated cycle premium for V5 over V3); (2) our trace-driven pipeline models a classic single-issue in-order 5-stage + COP1 scoreboard with predict-not-taken branches, leaving out-of-order superscalar issue, dynamic branch prediction, and physical RTL clock-tree synthesis outside scope; and (3) while 64-bit V5 prevents cancellation up to $M \approx 10^7$ ($10^{14} < 2^{53}$), extreme offsets beyond $10^8$ require double-precision Welford or shifted-mean centering ($x_i - x_0$)~\cite{chan1983algorithms}.
 
-% ==============================================================================
 \section{Conclusion}
-% ==============================================================================
 Across 280 configurations (497 verified runs in MARS~4.5, SPIM~8.0, and RARS~1.6), we quantified how algorithm design, loop unrolling, pipeline hazards, IEEE-754 precision, cache capacity, and ISA encoding govern statistical kernel efficiency. At $N=50$ on MIPS32, 2$\times$ unrolling alone (V1) saves 20.03\% without reducing loads, whereas single-pass pointer traversal (V2) saves 44.46\% and shrinks static code by 12.2\%. Pairing single-pass traversal with 2$\times$ unrolling (V3/V5) cuts dynamic instructions by 50.33\% (2.01$\times$ single-cycle), eliminates 100\% of load-use stalls and 76.9\%--84.1\% of FP RAW stalls in cycle-accurate 5-stage+COP1 simulation (2.38$\times$ for V3; 2.26$\times$ for V5), and halves L1D misses (-50.0\%) once arrays exceed L1 capacity ($N=512\text{--}2048$). Single-precision one-pass variance fails catastrophically (564.94\% error) and Welford's \texttt{float} kernel (V6) suffers 964 FP RAW stalls (2,099 cycles, 7.6\% slower than V0), whereas 64-bit V5 achieves exact 0.000\% error and runs 2.44$\times$ faster than V6 (2.54$\times$ at $N=100$). Porting V5 to RISC-V \texttt{RV32FD} with \texttt{fmadd.d} cuts another 33.3\% of instructions (407 vs.\ 610; 3.12$\times$ vs.\ MIPS V0 at $N=100$) at 0.000\% accuracy and verified 50.0\% L1D miss reduction.
 
 \bibliographystyle{IEEEtran}

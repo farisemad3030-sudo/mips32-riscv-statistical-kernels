@@ -1,14 +1,5 @@
-# ==============================================================================
-# KERNEL V4: Single-Pass + 4x Loop Unrolling + Pointer Stride (float)
-# COURSE:    ECE 342 Computer Organization - Fall 2026
-# SIMULATOR: QtSPIM / SPIM & MARS 4.5
-#
-# DESCRIPTION:
-#   Extends single-pass unrolling to factor 4x (16-byte stride: 0, 4, 8, 12($t0))
-#   plus a compact scalar epilogue loop for N % 4 elements.
-#   Used to quantify diminishing returns of aggressive unrolling vs. static code
-#   size growth and register pressure.
-# ==============================================================================
+# V4: Single-pass 4x unrolled statistical kernel (MIPS32, IEEE-754 float)
+# Processes four elements per iteration (ptr += 16) plus a scalar remainder loop for N % 4.
 
 .data
 N:          .word 5
@@ -31,32 +22,29 @@ main:
     lw      $s0, N
     la      $s1, array
 
-# ------------------------------------------------------------------------------
-# PURE COMPUTATIONAL KERNEL (PROFILED REGION)
-# ------------------------------------------------------------------------------
 kernel_start:
-    blez    $s0, kernel_end         # Safety guard for N <= 0
-    li      $s3, 0x7fffffff         # Min = INT_MAX
-    lui     $s4, 0x8000             # Max = INT_MIN
+    blez    $s0, kernel_end  # Safety guard for N <= 0
+    li      $s3, 0x7fffffff  # Min = INT_MAX
+    lui     $s4, 0x8000  # Max = INT_MIN
     mtc1    $zero, $f2
-    cvt.s.w $f2, $f2                # $f2 = 0.0f (Sum)
-    mov.s   $f10, $f2               # $f10 = 0.0f (SumSq)
-    mov.s   $f14, $f2               # $f14 = 0.0f constant
+    cvt.s.w $f2, $f2  # $f2 = 0.0f (Sum)
+    mov.s   $f10, $f2  # $f10 = 0.0f (SumSq)
+    mov.s   $f14, $f2
 
-    move    $t0, $s1                # ptr = &array[0]
-    andi    $t7, $s0, 3             # rem = N % 4
-    sub     $t8, $s0, $t7           # main_count = N - (N % 4)
+    move    $t0, $s1
+    andi    $t7, $s0, 3
+    sub     $t8, $s0, $t7
     sll     $t8, $t8, 2
-    add     $t1, $s1, $t8           # main_end_ptr
+    add     $t1, $s1, $t8
     sll     $t9, $s0, 2
-    add     $t2, $s1, $t9           # full_end_ptr = &array[N]
+    add     $t2, $s1, $t9
 
 v4_loop:
     beq     $t0, $t1, v4_rem_loop
-    lw      $t3, 0($t0)             # x_{4k}
-    lw      $t4, 4($t0)             # x_{4k+1}
-    lw      $t5, 8($t0)             # x_{4k+2}
-    lw      $t6, 12($t0)            # x_{4k+3}
+    lw      $t3, 0($t0)
+    lw      $t4, 4($t0)
+    lw      $t5, 8($t0)
+    lw      $t6, 12($t0)
 
     # Element 0 Min/Max
     bge     $t3, $s3, v4_smin0
@@ -90,7 +78,6 @@ v4_smin3:
     move    $s4, $t6
 v4_smax3:
 
-    # Batched FP transfers, conversions, and sum/sum-of-squares accumulation
     mtc1    $t3, $f4
     mtc1    $t4, $f5
     mtc1    $t5, $f7
@@ -114,7 +101,7 @@ v4_smax3:
     add.s   $f10, $f10, $f18
     add.s   $f10, $f10, $f19
 
-    addi    $t0, $t0, 16            # ptr += 16
+    addi    $t0, $t0, 16
     j       v4_loop
 
 v4_rem_loop:
@@ -139,10 +126,10 @@ v4_smaxr:
 v4_finalize:
     mtc1    $s0, $f6
     cvt.s.w $f6, $f6
-    div.s   $f8, $f2, $f6           # Mean = Sum / N
-    div.s   $f18, $f10, $f6         # E[X^2]
-    mul.s   $f19, $f8, $f8          # Mean^2
-    sub.s   $f20, $f18, $f19        # Var = E[X^2] - Mean^2
+    div.s   $f8, $f2, $f6  # Mean = Sum / N
+    div.s   $f18, $f10, $f6
+    mul.s   $f19, $f8, $f8  # Mean^2
+    sub.s   $f20, $f18, $f19  # Var = E[X^2] - Mean^2
 
     c.lt.s  $f20, $f14
     bc1f    v4_var_ok
@@ -151,9 +138,7 @@ v4_var_ok:
     sqrt.s  $f22, $f20
 kernel_end:
 
-# ------------------------------------------------------------------------------
 # OUTPUT PRINTING
-# ------------------------------------------------------------------------------
     li      $v0, 4
     la      $a0, lbl_sum
     syscall

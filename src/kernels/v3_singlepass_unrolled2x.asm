@@ -1,13 +1,5 @@
-# ==============================================================================
-# KERNEL V3: Single-Pass + 2x Loop Unrolling + Pointer Stride (float)
-# COURSE:    ECE 342 Computer Organization - Fall 2026
-# SIMULATOR: QtSPIM / SPIM & MARS 4.5
-#
-# DESCRIPTION:
-#   Combines single-pass algebraic traversal (Var = E[X^2] - Mean^2),
-#   2x loop unrolling (dual loads at 0($t0) and 4($t0)), and strength-reduced
-#   pointer arithmetic (ptr += 8) with an odd-N remainder epilogue.
-# ==============================================================================
+# V3: Single-pass 2x unrolled statistical kernel (MIPS32, IEEE-754 float)
+# Interleaves two loads per iteration (ptr += 8) with an odd-N scalar epilogue.
 
 .data
 N:          .word 5
@@ -30,28 +22,25 @@ main:
     lw      $s0, N
     la      $s1, array
 
-# ------------------------------------------------------------------------------
-# PURE COMPUTATIONAL KERNEL (PROFILED REGION)
-# ------------------------------------------------------------------------------
 kernel_start:
-    blez    $s0, kernel_end         # Safety guard for N <= 0
-    li      $s3, 0x7fffffff         # Min = INT_MAX
-    lui     $s4, 0x8000             # Max = INT_MIN
+    blez    $s0, kernel_end  # Safety guard for N <= 0
+    li      $s3, 0x7fffffff  # Min = INT_MAX
+    lui     $s4, 0x8000  # Max = INT_MIN
     mtc1    $zero, $f2
-    cvt.s.w $f2, $f2                # $f2 = 0.0f (Sum)
-    mov.s   $f10, $f2               # $f10 = 0.0f (SumSq)
-    mov.s   $f14, $f2               # $f14 = 0.0f constant
+    cvt.s.w $f2, $f2  # $f2 = 0.0f (Sum)
+    mov.s   $f10, $f2  # $f10 = 0.0f (SumSq)
+    mov.s   $f14, $f2
 
-    move    $t0, $s1                # ptr = &array[0]
-    andi    $t7, $s0, 1             # rem = N % 2
-    sub     $t8, $s0, $t7           # main_count = N - (N % 2)
-    sll     $t8, $t8, 2             # main_bytes = main_count * 4
-    add     $t1, $s1, $t8           # main_end_ptr
+    move    $t0, $s1
+    andi    $t7, $s0, 1
+    sub     $t8, $s0, $t7
+    sll     $t8, $t8, 2
+    add     $t1, $s1, $t8
 
 v3_loop:
     beq     $t0, $t1, v3_rem
-    lw      $t3, 0($t0)             # x_{2k}
-    lw      $t4, 4($t0)             # x_{2k+1}
+    lw      $t3, 0($t0)
+    lw      $t4, 4($t0)
 
     # Min / Max for x_{2k}
     bge     $t3, $s3, v3_skip_min1
@@ -81,7 +70,7 @@ v3_skip_max2:
     add.s   $f10, $f10, $f16
     add.s   $f10, $f10, $f17
 
-    addi    $t0, $t0, 8             # ptr += 8
+    addi    $t0, $t0, 8
     j       v3_loop
 
 v3_rem:
@@ -103,10 +92,10 @@ v3_skip_maxr:
 v3_finalize:
     mtc1    $s0, $f6
     cvt.s.w $f6, $f6
-    div.s   $f8, $f2, $f6           # Mean = Sum / N
-    div.s   $f18, $f10, $f6         # E[X^2]
-    mul.s   $f19, $f8, $f8          # Mean^2
-    sub.s   $f20, $f18, $f19        # Var = E[X^2] - Mean^2
+    div.s   $f8, $f2, $f6  # Mean = Sum / N
+    div.s   $f18, $f10, $f6
+    mul.s   $f19, $f8, $f8  # Mean^2
+    sub.s   $f20, $f18, $f19  # Var = E[X^2] - Mean^2
 
     c.lt.s  $f20, $f14
     bc1f    v3_var_ok
@@ -115,9 +104,7 @@ v3_var_ok:
     sqrt.s  $f22, $f20
 kernel_end:
 
-# ------------------------------------------------------------------------------
 # OUTPUT PRINTING
-# ------------------------------------------------------------------------------
     li      $v0, 4
     la      $a0, lbl_sum
     syscall
